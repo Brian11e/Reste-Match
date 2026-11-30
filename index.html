@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E7A45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ResteMatch">
+<title>ResteMatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root {
+  --grund: #FFFFFF;
+  --flaeche: #F1F5F2;
+  --foto: #DCEADF;
+  --rand: #DDE5DF;
+  --text: #17211B;
+  --leise: #4A5A50;
+  --akzent: #1E7A45;
+  --akzent-text: #FFFFFF;
+  --bald: #A8321A;
+  --bald-flaeche: #FDECE8;
+  --karte: #FFFFFF;
+  --schatten: rgba(23, 33, 27, 0.10);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grund: #0F1712;
+    --flaeche: #1A241D;
+    --foto: #223127;
+    --rand: #2C3A31;
+    --text: #E8EFEA;
+    --leise: #A9B8AE;
+    --akzent: #3FA567;
+    --akzent-text: #0F1712;
+    --bald: #F08A73;
+    --bald-flaeche: #3A1F19;
+    --karte: #16201A;
+    --schatten: rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--grund);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 100px);
+}
+h1 { margin: 0 0 20px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.5px; }
+h2 { margin: 24px 0 10px; font-size: 20px; font-weight: 800; }
+p { line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 16px; }
+.marke { font-weight: 800; color: var(--akzent); }
+.rund {
+  width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--rand);
+  background: var(--grund); display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}
+.zurueck { display: inline-flex; align-items: center; gap: 6px; border: none; background: none; color: var(--akzent); font-weight: 700; padding: 10px 0; min-height: 44px; }
+.leise { color: var(--leise); }
+.klein { font-size: 14px; }
+.titel-klein { font-size: 15px; font-weight: 700; margin: 16px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border-radius: 999px; background: var(--flaeche); font-size: 15px; }
+.chip.bald { background: var(--bald-flaeche); color: var(--bald); font-weight: 600; }
+.segment { display: flex; background: var(--flaeche); border-radius: 14px; padding: 4px; margin: 24px 0 16px; }
+.segment button { flex: 1; min-height: 44px; border: none; border-radius: 11px; background: transparent; font-weight: 600; color: var(--leise); }
+.segment button[aria-pressed="true"] { background: var(--grund); color: var(--text); font-weight: 700; box-shadow: 0 1px 3px var(--schatten); }
+.feld { display: block; margin-bottom: 16px; }
+.feld span { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.feld input {
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--rand); background: var(--flaeche); font-size: 17px;
+}
+.feld input:focus, button:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.gross {
+  width: 100%; min-height: 72px; border: none; border-radius: 20px;
+  background: var(--akzent); color: var(--akzent-text); font-size: 22px; font-weight: 800;
+}
+.gross:disabled { background: var(--rand); color: var(--leise); cursor: default; }
+.zweit {
+  width: 100%; min-height: 52px; margin-top: 12px; border-radius: 16px;
+  border: 1px solid var(--rand); background: var(--grund); font-weight: 700; color: var(--akzent);
+}
+.zweit:disabled { color: var(--leise); cursor: default; }
+.karte {
+  background: var(--karte); border-radius: 28px; overflow: hidden;
+  box-shadow: 0 8px 24px var(--schatten); touch-action: pan-y; user-select: none; position: relative;
+}
+.karte .bild { height: 260px; background: var(--foto); display: flex; align-items: center; justify-content: center; font-size: 110px; }
+.karte .info { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.karte .name { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; }
+.karte .meta { display: flex; gap: 16px; font-size: 15px; color: var(--leise); }
+.karte .reste { font-size: 17px; font-weight: 700; color: var(--akzent); }
+.badge { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--bald-flaeche); color: var(--bald); font-size: 13px; font-weight: 700; }
+.stempel { position: absolute; top: 20px; padding: 6px 12px; border: 3px solid; border-radius: 10px; font-size: 26px; font-weight: 800; opacity: 0; }
+.stempel.ja { left: 20px; color: var(--akzent); }
+.stempel.nein { right: 20px; color: var(--bald); }
+.knoepfe { display: flex; justify-content: center; gap: 40px; margin-top: 24px; }
+.knopf-rund { width: 72px; height: 72px; border-radius: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.knopf-rund.nein { border: 1px solid var(--rand); background: var(--grund); }
+.knopf-rund.ja { border: none; background: var(--akzent); color: var(--akzent-text); }
+.mitte { text-align: center; }
+.code { font-size: 48px; font-weight: 800; letter-spacing: 4px; color: var(--akzent); margin: 6px 0 16px; font-variant-numeric: tabular-nums; }
+.box { background: var(--flaeche); border-radius: 16px; padding: 16px; margin: 16px 0; }
+.zeile { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--rand); }
+.zeile:last-child { border-bottom: none; }
+.zeile .wachsen { flex: 1; }
+.symbol-knopf { border: none; background: none; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--leise); }
+.symbol-knopf.an { color: var(--bald); }
+.liste { list-style: none; margin: 0; padding: 0; }
+.schritte { padding-left: 22px; line-height: 1.6; }
+.schritte li { margin-bottom: 10px; }
+.hinweis { font-size: 13px; color: var(--leise); line-height: 1.5; }
+.fehler { color: var(--bald); font-weight: 600; }
+.ja-zahl { text-align: center; font-weight: 700; color: var(--akzent); margin: 8px 0 20px; }
+.karten-liste { display: flex; flex-direction: column; gap: 8px; }
+.karten-liste button { border: none; padding: 0; background: none; text-align: left; width: 100%; }
+.leer { text-align: center; padding: 40px 10px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
+.blatt {
+  background: var(--grund); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  border-radius: 24px 24px 0 0; padding: 20px 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
+}
+.optionen { display: flex; flex-wrap: wrap; gap: 8px; }
+.optionen button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rand); background: var(--grund); font-weight: 600; }
+.optionen button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--akzent-text); }
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--grund); border-top: 1px solid var(--rand);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+nav.tabs .innen { max-width: 560px; margin: 0 auto; display: flex; justify-content: space-around; }
+nav.tabs button {
+  flex: 1; min-width: 0; min-height: 64px; border: none; background: none; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--leise);
+}
+nav.tabs button[aria-current="page"] { color: var(--akzent); font-weight: 800; }
+svg { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .karte { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" aria-label="Bereiche"><div class="innen" id="tabs"></div></nav>
+
+<script>
+// ===== Verbindung zu Supabase (dieselbe Pinnwand wie die iPad-App) =====
+const SUPABASE_URL = 'https://weuvxwfcxzssxkguwgxq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_W_8Ntax-OcYgdE0ggpOphQ_8xbsEjdh';
+
+// ===== Rezepte (gleiche IDs wie in der iPad-App) =====
+const REZEPTE = [
+  { id: 'gemuesereis', name: 'Gemüse-Reis-Pfanne', emoji: '🍚', minuten: 25, ernaehrung: 'vegan', allergene: ['Soja'],
+    zutaten: [['Reis','150 g'],['Paprika','1'],['Zucchini','1'],['Zwiebel','1'],['Sojasoße','2 EL'],['Öl','1 EL']],
+    schritte: ['Reis nach Packungsangabe kochen.','Paprika, Zucchini und Zwiebel klein schneiden.','Zwiebel in Öl glasig braten, dann das restliche Gemüse 5 bis 7 Minuten mitbraten.','Reis untermischen und mit Sojasoße abschmecken.'] },
+  { id: 'bratkartoffeln', name: 'Bratkartoffeln mit Spiegelei', emoji: '🥔', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Ei','Milch'],
+    zutaten: [['Kartoffeln','500 g'],['Zwiebel','1'],['Eier','2'],['Butter','2 EL'],['Salz','1 Prise']],
+    schritte: ['Kartoffeln in dünne Scheiben schneiden. Gekochte Kartoffeln vom Vortag sind ideal.','In Butter bei mittlerer Hitze von beiden Seiten goldbraun braten.','Zwiebel in Ringen dazugeben und 3 Minuten mitbraten, dann salzen.','Eier in einer zweiten Pfanne als Spiegeleier braten und dazu servieren.'] },
+  { id: 'tomatennudeln', name: 'Nudeln mit Tomatensoße', emoji: '🍝', minuten: 20, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Nudeln','200 g'],['Tomaten','4 oder 1 Dose'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Olivenöl','2 EL']],
+    schritte: ['Nudeln in Salzwasser nach Packungsangabe kochen.','Zwiebel und Knoblauch fein würfeln und in Olivenöl anschwitzen.','Tomaten klein schneiden, dazugeben und 10 Minuten köcheln lassen. Mit Salz und Pfeffer würzen.','Nudeln abgießen und mit der Soße mischen.'] },
+  { id: 'omelett', name: 'Reste-Omelett', emoji: '🍳', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Ei','Milch'],
+    zutaten: [['Eier','4'],['Milch','3 EL'],['Käse','50 g'],['Paprika','1'],['Zwiebel','½'],['Öl','1 EL']],
+    schritte: ['Eier mit Milch, Salz und Pfeffer verquirlen.','Paprika und Zwiebel klein schneiden und in Öl 3 Minuten anbraten.','Eiermasse darübergießen und bei kleiner Hitze stocken lassen.','Käse darüberstreuen, Omelett zusammenklappen und servieren.'] },
+  { id: 'linsencurry', name: 'Linsen-Curry', emoji: '🍛', minuten: 30, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Linsen','150 g'],['Kokosmilch','1 Dose'],['Karotten','2'],['Zwiebel','1'],['Currypulver','2 TL'],['Öl','1 EL']],
+    schritte: ['Zwiebel würfeln, Karotten in kleine Stücke schneiden.','Beides in Öl anbraten, Currypulver kurz mitrösten.','Linsen, Kokosmilch und 200 ml Wasser dazugeben.','Etwa 20 Minuten köcheln lassen, bis die Linsen weich sind. Mit Salz abschmecken.'] },
+  { id: 'haehnchenreis', name: 'Hähnchen-Reis-Pfanne', emoji: '🍗', minuten: 30, ernaehrung: 'alles', allergene: ['Soja'],
+    zutaten: [['Hähnchen','300 g'],['Reis','150 g'],['Paprika','1'],['Zwiebel','1'],['Sojasoße','3 EL'],['Öl','1 EL']],
+    schritte: ['Reis nach Packungsangabe kochen.','Hähnchen in Streifen schneiden und in Öl rundum durchbraten.','Paprika und Zwiebel klein schneiden und 5 Minuten mitbraten.','Reis und Sojasoße untermischen und kurz weiterbraten.'] },
+  { id: 'kartoffelsuppe', name: 'Kartoffelsuppe', emoji: '🥣', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Milch','Sellerie'],
+    zutaten: [['Kartoffeln','500 g'],['Karotten','2'],['Zwiebel','1'],['Gemüsebrühe','750 ml'],['Sahne','100 ml'],['Öl','1 EL']],
+    schritte: ['Kartoffeln, Karotten und Zwiebel schälen und würfeln.','Zwiebel in Öl anschwitzen, Gemüse dazugeben und mit Brühe auffüllen.','Etwa 20 Minuten köcheln lassen, bis alles weich ist.','Sahne dazugeben, pürieren und mit Salz und Pfeffer abschmecken.'] },
+  { id: 'pfannkuchen', name: 'Pfannkuchen', emoji: '🥞', minuten: 20, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Mehl','200 g'],['Eier','2'],['Milch','300 ml'],['Butter','2 EL'],['Zucker','1 EL']],
+    schritte: ['Mehl, Eier, Milch, Zucker und eine Prise Salz zu einem glatten Teig verrühren.','Teig 5 Minuten ruhen lassen.','Etwas Butter in der Pfanne schmelzen und eine Kelle Teig dünn verteilen.','Von beiden Seiten goldbraun backen. Mit dem restlichen Teig wiederholen.'] },
+  { id: 'gebratenerreis', name: 'Gebratener Reis', emoji: '🥢', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Ei','Soja'],
+    zutaten: [['Reis','300 g gekocht'],['Eier','2'],['Erbsen','100 g'],['Karotten','1'],['Frühlingszwiebeln','2'],['Sojasoße','2 EL'],['Öl','2 EL']],
+    schritte: ['Am besten Reis vom Vortag nehmen. Karotte fein würfeln, Frühlingszwiebeln in Ringe schneiden.','Karotte und Erbsen in Öl 3 Minuten braten.','Gemüse zur Seite schieben, Eier in die Pfanne schlagen und verrühren.','Reis dazugeben, alles scharf anbraten und mit Sojasoße und Frühlingszwiebeln abschmecken.'] },
+  { id: 'brokkoliauflauf', name: 'Brokkoli-Nudelauflauf', emoji: '🥦', minuten: 40, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Nudeln','250 g'],['Brokkoli','1'],['Sahne','200 ml'],['Käse','100 g']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Nudeln 3 Minuten kürzer als angegeben kochen, Brokkoli in Röschen die letzten 3 Minuten mitkochen.','Abgießen, in eine Auflaufform geben und mit Sahne, Salz und Pfeffer mischen.','Käse darüberstreuen und etwa 20 Minuten überbacken.'] },
+  { id: 'chili', name: 'Chili sin Carne', emoji: '🌶️', minuten: 35, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Kidneybohnen','1 Dose'],['Mais','1 Dose'],['Tomaten','1 Dose'],['Zwiebel','1'],['Paprika','1'],['Reis','150 g'],['Öl','1 EL']],
+    schritte: ['Reis nach Packungsangabe kochen.','Zwiebel und Paprika würfeln und in Öl anbraten.','Tomaten, abgetropfte Bohnen und Mais dazugeben.','20 Minuten köcheln lassen, kräftig würzen und mit dem Reis servieren.'] },
+  { id: 'quesadillas', name: 'Quesadillas', emoji: '🌮', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Tortillas','4'],['Käse','100 g'],['Paprika','1'],['Mais','½ Dose'],['Kidneybohnen','½ Dose']],
+    schritte: ['Paprika fein würfeln, Mais und Bohnen abtropfen lassen.','Auf eine Hälfte jeder Tortilla Käse und Füllung verteilen.','Tortilla zuklappen und in einer trockenen Pfanne von beiden Seiten knusprig braten.','In Stücke schneiden und warm essen.'] },
+  { id: 'hacknudeln', name: 'Nudeln mit Hackfleischsoße', emoji: '🍲', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten'],
+    zutaten: [['Hackfleisch','250 g'],['Nudeln','200 g'],['Tomaten','1 Dose'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Öl','1 EL']],
+    schritte: ['Nudeln nach Packungsangabe kochen.','Zwiebel und Knoblauch würfeln, Hackfleisch in Öl krümelig und vollständig durchbraten.','Zwiebel und Knoblauch kurz mitbraten, dann die Tomaten dazugeben.','10 Minuten köcheln lassen, würzen und mit den Nudeln servieren.'] },
+  { id: 'ofengemuese', name: 'Ofengemüse', emoji: '🥕', minuten: 40, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Kartoffeln','400 g'],['Karotten','2'],['Zucchini','1'],['Paprika','1'],['Zwiebel','1'],['Olivenöl','3 EL']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Gemüse in mundgerechte Stücke schneiden.','Auf einem Blech mit Olivenöl, Salz und Pfeffer mischen.','Etwa 30 Minuten backen, zwischendurch einmal wenden.'] },
+  { id: 'thunfischsalat', name: 'Thunfisch-Nudelsalat', emoji: '🐟', minuten: 20, ernaehrung: 'alles', allergene: ['Fisch','Gluten','Milch'],
+    zutaten: [['Nudeln','200 g'],['Thunfisch','1 Dose'],['Mais','½ Dose'],['Paprika','1'],['Joghurt','150 g']],
+    schritte: ['Nudeln kochen und kalt abschrecken.','Paprika würfeln, Thunfisch und Mais abtropfen lassen.','Alles mit Joghurt mischen und mit Salz und Pfeffer abschmecken.','Kurz durchziehen lassen.'] },
+  { id: 'armeritter', name: 'Arme Ritter', emoji: '🍞', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Toastbrot','4 Scheiben'],['Eier','2'],['Milch','150 ml'],['Butter','1 EL'],['Zimt','1 TL'],['Zucker','1 EL']],
+    schritte: ['Eier und Milch verquirlen. Altes Brot eignet sich hier gut.','Brotscheiben kurz in der Eiermilch wenden.','In Butter von beiden Seiten goldbraun braten.','Mit Zimt und Zucker bestreuen.'] },
+  { id: 'shakshuka', name: 'Shakshuka', emoji: '🫑', minuten: 25, ernaehrung: 'vegetarisch', allergene: ['Ei'],
+    zutaten: [['Eier','4'],['Tomaten','1 Dose'],['Paprika','1'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Olivenöl','2 EL']],
+    schritte: ['Zwiebel, Paprika und Knoblauch würfeln und in Olivenöl 5 Minuten anbraten.','Tomaten dazugeben, würzen und 10 Minuten köcheln lassen.','Vier Mulden formen und je ein Ei hineinschlagen.','Deckel drauf und bei kleiner Hitze garen, bis die Eier gestockt sind.'] },
+  { id: 'couscous', name: 'Couscous-Salat', emoji: '🥗', minuten: 15, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Couscous','150 g'],['Gurke','½'],['Tomaten','2'],['Zitrone','½'],['Petersilie','1 Bund'],['Olivenöl','2 EL']],
+    schritte: ['Couscous mit der gleichen Menge kochendem Wasser übergießen und 5 Minuten quellen lassen.','Gurke und Tomaten würfeln, Petersilie hacken.','Alles mit Zitronensaft und Olivenöl mischen.','Mit Salz und Pfeffer abschmecken.'] }
+  ,{ id: 'gulasch', name: 'Rindergulasch mit Nudeln', emoji: '🥘', minuten: 90, ernaehrung: 'alles', allergene: ['Gluten'],
+    zutaten: [['Rindfleisch','500 g'],['Zwiebeln','3'],['Paprikapulver','2 EL'],['Tomatenmark','2 EL'],['Nudeln','300 g'],['Öl','2 EL']],
+    schritte: ['Fleisch in Würfel, Zwiebeln in Streifen schneiden.','Fleisch in Öl portionsweise scharf anbraten, Zwiebeln dazugeben.','Paprikapulver und Tomatenmark kurz mitrösten, mit 500 ml Wasser ablöschen.','Zugedeckt etwa 75 Minuten schmoren, bis das Fleisch weich ist. Mit Nudeln servieren.'] },
+  { id: 'frikadellen', name: 'Frikadellen mit Kartoffelpüree', emoji: '🍖', minuten: 40, ernaehrung: 'alles', allergene: ['Gluten','Ei','Milch','Senf'],
+    zutaten: [['Hackfleisch','500 g'],['Brötchen','1'],['Eier','1'],['Zwiebel','1'],['Senf','1 TL'],['Kartoffeln','800 g'],['Milch','150 ml'],['Butter','2 EL']],
+    schritte: ['Kartoffeln schälen und in Salzwasser etwa 20 Minuten weich kochen.','Brötchen einweichen, ausdrücken und mit Hack, Ei, gewürfelter Zwiebel, Senf, Salz und Pfeffer verkneten.','Flache Frikadellen formen und in Öl von beiden Seiten je 5 bis 6 Minuten durchbraten.','Kartoffeln abgießen, mit Milch und Butter zu Püree stampfen.'] },
+  { id: 'lasagne', name: 'Lasagne', emoji: '🍝', minuten: 75, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Hackfleisch','400 g'],['Lasagneplatten','12'],['Tomaten','2 Dosen'],['Zwiebel','1'],['Milch','500 ml'],['Mehl','40 g'],['Butter','40 g'],['Käse','150 g']],
+    schritte: ['Hack mit gewürfelter Zwiebel durchbraten, Tomaten dazu und 15 Minuten köcheln.','Butter schmelzen, Mehl einrühren, nach und nach Milch dazugeben und zu einer Soße aufkochen.','In einer Form abwechselnd Platten, Fleischsoße und helle Soße schichten, oben Käse.','Bei 180 °C etwa 40 Minuten backen.'] },
+  { id: 'gemuselasagne', name: 'Gemüse-Lasagne', emoji: '🥬', minuten: 70, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Zucchini','2'],['Paprika','2'],['Lasagneplatten','12'],['Tomaten','2 Dosen'],['Milch','500 ml'],['Mehl','40 g'],['Butter','40 g'],['Käse','150 g']],
+    schritte: ['Gemüse würfeln, anbraten, Tomaten dazugeben und 10 Minuten köcheln.','Aus Butter, Mehl und Milch eine helle Soße kochen.','Platten, Gemüsesoße und helle Soße schichten, oben Käse.','Bei 180 °C etwa 40 Minuten backen.'] },
+  { id: 'haehnchencurry', name: 'Hähnchen-Curry', emoji: '🍛', minuten: 30, ernaehrung: 'alles', allergene: [],
+    zutaten: [['Hähnchen','400 g'],['Kokosmilch','1 Dose'],['Paprika','1'],['Zwiebel','1'],['Currypaste','2 EL'],['Reis','250 g']],
+    schritte: ['Reis nach Packungsangabe kochen.','Hähnchen in Stücke schneiden und in Öl rundum durchbraten.','Zwiebel und Paprika dazugeben, Currypaste kurz mitbraten.','Kokosmilch angießen und 10 Minuten köcheln lassen.'] },
+  { id: 'chiliconcarne', name: 'Chili con Carne', emoji: '🌶️', minuten: 45, ernaehrung: 'alles', allergene: [],
+    zutaten: [['Hackfleisch','400 g'],['Kidneybohnen','1 Dose'],['Mais','1 Dose'],['Tomaten','1 Dose'],['Zwiebel','1'],['Paprika','1']],
+    schritte: ['Hack mit Zwiebel krümelig durchbraten.','Paprika würfeln und kurz mitbraten.','Tomaten, Bohnen und Mais dazugeben, mit Chili, Salz und Kreuzkümmel würzen.','25 Minuten köcheln lassen. Dazu passen Reis oder Brot.'] },
+  { id: 'fischstaebchen', name: 'Fischstäbchen mit Kartoffelsalat', emoji: '🐠', minuten: 35, ernaehrung: 'alles', allergene: ['Fisch','Gluten','Ei','Senf'],
+    zutaten: [['Fischstäbchen','15'],['Kartoffeln','800 g'],['Gewürzgurken','4'],['Zwiebel','1'],['Gemüsebrühe','200 ml'],['Essig','3 EL']],
+    schritte: ['Kartoffeln mit Schale etwa 20 Minuten kochen, pellen und in Scheiben schneiden.','Warme Brühe mit Essig, Zwiebelwürfeln, Salz und Pfeffer verrühren und über die Kartoffeln geben.','Gurken würfeln, untermischen und ziehen lassen.','Fischstäbchen nach Packungsangabe goldbraun braten.'] },
+  { id: 'kaesespaetzle', name: 'Käsespätzle', emoji: '🧀', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Spätzle','500 g'],['Käse','200 g'],['Zwiebeln','3'],['Butter','2 EL']],
+    schritte: ['Zwiebeln in Ringe schneiden und in Butter langsam goldbraun braten.','Spätzle nach Packungsangabe zubereiten.','Spätzle abwechselnd mit Käse in eine Form schichten.','Mit Röstzwiebeln belegen und kurz im Ofen schmelzen lassen.'] },
+  { id: 'schnitzel', name: 'Schnitzel mit Pommes', emoji: '🍟', minuten: 40, ernaehrung: 'alles', allergene: ['Gluten','Ei'],
+    zutaten: [['Schnitzel','4'],['Eier','2'],['Mehl','50 g'],['Paniermehl','100 g'],['Pommes','750 g'],['Zitrone','1']],
+    schritte: ['Pommes nach Packungsangabe im Ofen backen.','Schnitzel flach klopfen, salzen und pfeffern.','Nacheinander in Mehl, verquirltem Ei und Paniermehl wenden.','In reichlich Öl von beiden Seiten goldbraun und vollständig durchbraten. Mit Zitrone servieren.'] },
+  { id: 'wraps', name: 'Hähnchen-Wraps', emoji: '🌯', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Tortillas','6'],['Hähnchen','300 g'],['Salat','½ Kopf'],['Tomaten','2'],['Gurke','½'],['Joghurt','150 g']],
+    schritte: ['Hähnchen in Streifen schneiden, würzen und vollständig durchbraten.','Salat, Tomaten und Gurke klein schneiden.','Joghurt mit Salz, Pfeffer und etwas Knoblauch verrühren.','Tortillas kurz erwärmen, füllen und einrollen.'] },
+  { id: 'veggiewraps', name: 'Gemüse-Wraps mit Feta', emoji: '🥙', minuten: 20, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Tortillas','6'],['Feta','200 g'],['Paprika','1'],['Gurke','½'],['Tomaten','2'],['Salat','½ Kopf']],
+    schritte: ['Gemüse und Salat klein schneiden.','Feta zerbröseln.','Tortillas kurz in der Pfanne erwärmen.','Mit Gemüse und Feta füllen und einrollen.'] },
+  { id: 'burger', name: 'Burger', emoji: '🍔', minuten: 30, ernaehrung: 'alles', allergene: ['Gluten','Milch','Senf'],
+    zutaten: [['Hackfleisch','500 g'],['Burgerbrötchen','4'],['Käse','4 Scheiben'],['Tomaten','2'],['Salat','4 Blätter'],['Zwiebel','1']],
+    schritte: ['Hack mit Salz und Pfeffer würzen und zu 4 flachen Patties formen.','In der Pfanne von jeder Seite 4 bis 5 Minuten vollständig durchbraten, zum Schluss Käse darauf schmelzen.','Brötchen aufschneiden und kurz anrösten.','Mit Salat, Tomate, Zwiebel und Patty belegen.'] },
+  { id: 'tacos', name: 'Tacos', emoji: '🌮', minuten: 25, ernaehrung: 'alles', allergene: ['Milch'],
+    zutaten: [['Taco-Schalen','8'],['Hackfleisch','400 g'],['Tomaten','2'],['Salat','½ Kopf'],['Käse','100 g'],['Mais','1 Dose']],
+    schritte: ['Hack krümelig und vollständig durchbraten, mit Paprika, Kreuzkümmel und Salz würzen.','Tomaten würfeln, Salat in Streifen schneiden, Mais abtropfen.','Taco-Schalen nach Packungsangabe erwärmen.','Alles auf den Tisch stellen, jeder füllt selbst.'] },
+  { id: 'risotto', name: 'Pilzrisotto', emoji: '🍄', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Milch','Sellerie'],
+    zutaten: [['Risottoreis','250 g'],['Champignons','250 g'],['Zwiebel','1'],['Gemüsebrühe','1 l'],['Parmesan','50 g'],['Butter','2 EL']],
+    schritte: ['Zwiebel würfeln und in Butter anschwitzen, Reis kurz mitbraten.','Nach und nach heiße Brühe angießen und rühren, bis sie aufgesogen ist, etwa 20 Minuten.','Pilze in Scheiben schneiden und in einer zweiten Pfanne anbraten.','Pilze und Parmesan unter den Reis rühren.'] },
+  { id: 'gnocchi', name: 'Gnocchi mit Tomaten und Mozzarella', emoji: '🍅', minuten: 20, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch','Ei'],
+    zutaten: [['Gnocchi','500 g'],['Kirschtomaten','250 g'],['Mozzarella','1 Kugel'],['Basilikum','1 Bund'],['Olivenöl','2 EL']],
+    schritte: ['Gnocchi in Olivenöl goldbraun braten.','Tomaten halbieren und kurz mitbraten.','Mozzarella in Stücke zupfen und unterheben.','Mit Basilikum, Salz und Pfeffer servieren.'] },
+  { id: 'spinatfeta', name: 'Spinat-Feta-Nudeln', emoji: '🥬', minuten: 20, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Nudeln','300 g'],['Spinat','200 g'],['Feta','200 g'],['Knoblauch','2 Zehen'],['Sahne','100 ml']],
+    schritte: ['Nudeln nach Packungsangabe kochen.','Knoblauch fein hacken und in Öl kurz anbraten.','Spinat zusammenfallen lassen, Sahne und zerbröselten Feta dazugeben.','Mit den Nudeln mischen und abschmecken.'] },
+  { id: 'lachsreis', name: 'Lachs mit Reis und Brokkoli', emoji: '🍣', minuten: 30, ernaehrung: 'alles', allergene: ['Fisch'],
+    zutaten: [['Lachs','4 Filets'],['Reis','250 g'],['Brokkoli','1'],['Zitrone','1']],
+    schritte: ['Reis nach Packungsangabe kochen.','Brokkoli in Röschen teilen und 5 Minuten dämpfen oder kochen.','Lachs salzen und in Öl von jeder Seite 3 bis 4 Minuten braten, bis er durch ist.','Mit Zitrone servieren.'] },
+  { id: 'ofenkartoffel', name: 'Ofenkartoffeln mit Kräuterquark', emoji: '🥔', minuten: 50, ernaehrung: 'vegetarisch', allergene: ['Milch'],
+    zutaten: [['Kartoffeln','8 große'],['Quark','500 g'],['Schnittlauch','1 Bund'],['Olivenöl','2 EL']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Kartoffeln waschen, halbieren, mit Öl und Salz einreiben.','Etwa 40 Minuten backen, bis sie weich sind.','Quark mit Schnittlauch, Salz und Pfeffer verrühren und dazu servieren.'] },
+  { id: 'pellkartoffeln', name: 'Pellkartoffeln mit Quark und Leinöl', emoji: '🥔', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Milch'],
+    zutaten: [['Kartoffeln','1 kg'],['Quark','500 g'],['Leinöl','3 EL'],['Schnittlauch','1 Bund']],
+    schritte: ['Kartoffeln mit Schale etwa 20 Minuten kochen.','Quark mit etwas Milch glatt rühren, salzen.','Schnittlauch hacken und unterrühren.','Kartoffeln mit Quark und einem Schuss Leinöl servieren.'] },
+  { id: 'kartoffelpuffer', name: 'Kartoffelpuffer mit Apfelmus', emoji: '🥞', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Ei','Gluten'],
+    zutaten: [['Kartoffeln','1 kg'],['Zwiebel','1'],['Eier','2'],['Mehl','2 EL'],['Apfelmus','1 Glas']],
+    schritte: ['Kartoffeln und Zwiebel fein reiben und gut ausdrücken.','Mit Eiern, Mehl und Salz vermengen.','Kleine Puffer in reichlich Öl von beiden Seiten knusprig braten.','Mit Apfelmus servieren.'] },
+  { id: 'milchreis', name: 'Milchreis mit Kirschen', emoji: '🍚', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Milch'],
+    zutaten: [['Milchreis','250 g'],['Milch','1 l'],['Zucker','3 EL'],['Kirschen','1 Glas'],['Zimt','1 TL']],
+    schritte: ['Milch mit Zucker aufkochen.','Reis einrühren und bei kleiner Hitze etwa 30 Minuten quellen lassen, öfter umrühren.','Kirschen erwärmen.','Mit Kirschen und Zimt servieren.'] },
+  { id: 'flammkuchen', name: 'Flammkuchen', emoji: '🍕', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Flammkuchenteig','1 Rolle'],['Schmand','200 g'],['Speckwürfel','100 g'],['Zwiebeln','2']],
+    schritte: ['Ofen auf 220 °C vorheizen.','Teig ausrollen und mit gesalzenem Schmand bestreichen.','Mit Zwiebelringen und Speck belegen.','Etwa 12 Minuten knusprig backen.'] },
+  { id: 'pizza', name: 'Pizza Margherita', emoji: '🍕', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Pizzateig','1 Rolle'],['Tomaten','1 Dose passiert'],['Mozzarella','2 Kugeln'],['Basilikum','1 Bund'],['Oregano','1 TL']],
+    schritte: ['Ofen auf 220 °C vorheizen.','Teig ausrollen und mit gewürzter Tomatensoße bestreichen.','Mozzarella darauf verteilen.','Etwa 12 bis 15 Minuten backen, mit Basilikum belegen.'] },
+  { id: 'toasthawaii', name: 'Toast Hawaii', emoji: '🍍', minuten: 15, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Toastbrot','8 Scheiben'],['Schinken','8 Scheiben'],['Ananas','1 Dose'],['Käse','8 Scheiben']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Toast leicht buttern und mit Schinken belegen.','Ananasscheibe und Käse darauflegen.','Etwa 10 Minuten überbacken.'] },
+  { id: 'bauernfruehstueck', name: 'Bauernfrühstück', emoji: '🍳', minuten: 25, ernaehrung: 'alles', allergene: ['Ei'],
+    zutaten: [['Kartoffeln','600 g gekocht'],['Eier','4'],['Speckwürfel','100 g'],['Zwiebel','1'],['Gewürzgurken','2']],
+    schritte: ['Kartoffeln in Scheiben schneiden und knusprig braten.','Speck und Zwiebel dazugeben und mitbraten.','Verquirlte, gewürzte Eier darübergießen und stocken lassen.','Mit Gewürzgurken servieren.'] },
+  { id: 'currywurst', name: 'Currywurst mit Pommes', emoji: '🌭', minuten: 30, ernaehrung: 'alles', allergene: ['Senf'],
+    zutaten: [['Bratwurst','4'],['Pommes','750 g'],['Ketchup','200 ml'],['Currypulver','2 EL']],
+    schritte: ['Pommes nach Packungsangabe im Ofen backen.','Bratwürste rundum durchbraten.','Ketchup mit Currypulver und etwas Wasser erwärmen.','Würste in Stücke schneiden und mit Soße und Currypulver servieren.'] },
+  { id: 'gyrospfanne', name: 'Gyros-Pfanne mit Tzatziki', emoji: '🥙', minuten: 30, ernaehrung: 'alles', allergene: ['Milch'],
+    zutaten: [['Schweinefleisch','500 g'],['Zwiebeln','2'],['Gyrosgewürz','2 EL'],['Joghurt','250 g'],['Gurke','½'],['Reis','250 g']],
+    schritte: ['Reis kochen.','Fleisch in Streifen schneiden, würzen und mit Zwiebeln vollständig durchbraten.','Gurke reiben, ausdrücken und mit Joghurt, Knoblauch und Salz verrühren.','Alles zusammen servieren.'] },
+  { id: 'teriyaki', name: 'Teriyaki-Hähnchen mit Reis', emoji: '🍱', minuten: 25, ernaehrung: 'alles', allergene: ['Soja','Sesam','Gluten'],
+    zutaten: [['Hähnchen','400 g'],['Reis','250 g'],['Sojasoße','4 EL'],['Honig','2 EL'],['Sesam','1 EL'],['Brokkoli','1']],
+    schritte: ['Reis kochen, Brokkoli dämpfen.','Hähnchen in Stücke schneiden und rundum durchbraten.','Sojasoße und Honig dazugeben und einkochen lassen, bis es glänzt.','Mit Sesam bestreuen und servieren.'] },
+  { id: 'gefuelltepaprika', name: 'Gefüllte Paprika', emoji: '🫑', minuten: 60, ernaehrung: 'alles', allergene: [],
+    zutaten: [['Paprika','4'],['Hackfleisch','400 g'],['Reis','100 g'],['Tomaten','1 Dose'],['Zwiebel','1']],
+    schritte: ['Reis halb gar kochen. Paprika oben aufschneiden und entkernen.','Hack mit Reis, Zwiebel, Salz und Pfeffer vermengen und in die Paprika füllen.','Tomaten in eine Form geben, Paprika hineinsetzen.','Bei 180 °C etwa 45 Minuten garen, bis die Füllung durch ist.'] },
+  { id: 'hackbaellchen', name: 'Hackbällchen in Tomatensoße', emoji: '🍝', minuten: 35, ernaehrung: 'alles', allergene: ['Gluten','Ei'],
+    zutaten: [['Hackfleisch','400 g'],['Eier','1'],['Paniermehl','3 EL'],['Tomaten','2 Dosen'],['Nudeln','300 g']],
+    schritte: ['Hack mit Ei, Paniermehl, Salz und Pfeffer verkneten und kleine Bällchen formen.','Bällchen rundum anbraten.','Tomaten dazugeben und 15 Minuten köcheln, bis die Bällchen durch sind.','Nudeln kochen und mit der Soße servieren.'] },
+  { id: 'tortellini', name: 'Tortellini in Sahnesoße', emoji: '🥟', minuten: 20, ernaehrung: 'alles', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Tortellini','500 g'],['Schinken','150 g'],['Sahne','200 ml'],['Erbsen','150 g'],['Parmesan','50 g']],
+    schritte: ['Tortellini nach Packungsangabe kochen.','Schinken würfeln und kurz anbraten, Erbsen dazugeben.','Sahne angießen und kurz einkochen.','Tortellini und Parmesan unterheben.'] },
+  { id: 'kuerbissuppe', name: 'Kürbissuppe', emoji: '🎃', minuten: 40, ernaehrung: 'vegan', allergene: ['Sellerie'],
+    zutaten: [['Hokkaido-Kürbis','1'],['Zwiebel','1'],['Kartoffeln','2'],['Gemüsebrühe','1 l'],['Kokosmilch','200 ml']],
+    schritte: ['Kürbis entkernen und mit Schale würfeln, Zwiebel und Kartoffeln würfeln.','Alles in Öl anschwitzen und mit Brühe auffüllen.','Etwa 25 Minuten weich kochen.','Kokosmilch dazugeben, pürieren und abschmecken.'] },
+  { id: 'tomatensuppe', name: 'Tomatensuppe mit Brot', emoji: '🍅', minuten: 25, ernaehrung: 'vegan', allergene: ['Gluten','Sellerie'],
+    zutaten: [['Tomaten','2 Dosen'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Gemüsebrühe','400 ml'],['Brot','4 Scheiben']],
+    schritte: ['Zwiebel und Knoblauch in Öl anschwitzen.','Tomaten und Brühe dazugeben, 15 Minuten köcheln.','Pürieren und mit Salz, Pfeffer und etwas Zucker abschmecken.','Brot rösten und dazu servieren.'] },
+  { id: 'erbsensuppe', name: 'Erbseneintopf', emoji: '🥣', minuten: 50, ernaehrung: 'alles', allergene: ['Sellerie'],
+    zutaten: [['Erbsen','500 g'],['Kartoffeln','3'],['Karotten','2'],['Würstchen','4'],['Gemüsebrühe','1,2 l'],['Zwiebel','1']],
+    schritte: ['Zwiebel, Kartoffeln und Karotten würfeln und in Öl anschwitzen.','Erbsen und Brühe dazugeben, etwa 30 Minuten köcheln.','Würstchen in Scheiben schneiden und 5 Minuten miterhitzen.','Mit Salz, Pfeffer und Majoran abschmecken.'] },
+  { id: 'linsensuppe', name: 'Linseneintopf', emoji: '🍲', minuten: 45, ernaehrung: 'vegan', allergene: ['Sellerie'],
+    zutaten: [['Linsen','250 g'],['Kartoffeln','3'],['Karotten','2'],['Zwiebel','1'],['Gemüsebrühe','1,2 l'],['Essig','1 EL']],
+    schritte: ['Gemüse würfeln und in Öl anschwitzen.','Linsen und Brühe dazugeben.','Etwa 30 Minuten köcheln, bis alles weich ist.','Mit Essig, Salz und Pfeffer abschmecken.'] },
+  { id: 'ratatouille', name: 'Ratatouille mit Baguette', emoji: '🍆', minuten: 45, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Aubergine','1'],['Zucchini','1'],['Paprika','2'],['Tomaten','1 Dose'],['Zwiebel','1'],['Baguette','1']],
+    schritte: ['Gemüse in Würfel schneiden.','Zwiebel und Aubergine in Olivenöl anbraten, restliches Gemüse dazugeben.','Tomaten und Kräuter der Provence dazu, 25 Minuten schmoren.','Mit Baguette servieren.'] },
+  { id: 'zucchinipuffer', name: 'Zucchini-Puffer mit Joghurt', emoji: '🥒', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Zucchini','2'],['Eier','2'],['Mehl','4 EL'],['Käse','50 g'],['Joghurt','200 g']],
+    schritte: ['Zucchini raspeln, salzen und nach 10 Minuten gut ausdrücken.','Mit Eiern, Mehl und Käse verrühren.','Kleine Puffer in Öl von beiden Seiten goldbraun braten.','Mit gewürztem Joghurt servieren.'] },
+  { id: 'nudelsalat', name: 'Nudelsalat', emoji: '🥗', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten','Ei'],
+    zutaten: [['Nudeln','400 g'],['Fleischwurst','200 g'],['Gewürzgurken','4'],['Erbsen','150 g'],['Mayonnaise','150 g']],
+    schritte: ['Nudeln kochen und abkühlen lassen.','Wurst und Gurken würfeln.','Mit Erbsen, Mayonnaise und etwas Gurkenwasser mischen.','Mindestens 30 Minuten kühl ziehen lassen.'] },
+  { id: 'ruehrei', name: 'Rührei mit Brot und Tomaten', emoji: '🍳', minuten: 10, ernaehrung: 'vegetarisch', allergene: ['Ei','Milch','Gluten'],
+    zutaten: [['Eier','6'],['Milch','3 EL'],['Butter','1 EL'],['Brot','4 Scheiben'],['Tomaten','2']],
+    schritte: ['Eier mit Milch, Salz und Pfeffer verquirlen.','In Butter bei mittlerer Hitze unter Rühren stocken lassen.','Tomaten in Scheiben schneiden.','Mit Brot servieren.'] },
+  { id: 'nasigoreng', name: 'Bratnudeln mit Gemüse', emoji: '🍜', minuten: 20, ernaehrung: 'vegan', allergene: ['Gluten','Soja'],
+    zutaten: [['Mie-Nudeln','250 g'],['Karotten','2'],['Paprika','1'],['Weißkohl','¼'],['Sojasoße','4 EL']],
+    schritte: ['Nudeln nach Packungsangabe garen.','Gemüse in feine Streifen schneiden.','Im Wok oder in der Pfanne scharf anbraten.','Nudeln und Sojasoße dazugeben und durchschwenken.'] },
+  { id: 'kartoffelauflauf', name: 'Kartoffel-Gratin', emoji: '🧀', minuten: 60, ernaehrung: 'vegetarisch', allergene: ['Milch'],
+    zutaten: [['Kartoffeln','1 kg'],['Sahne','200 ml'],['Milch','200 ml'],['Käse','100 g'],['Knoblauch','1 Zehe']],
+    schritte: ['Ofen auf 180 °C vorheizen, Form mit Knoblauch einreiben.','Kartoffeln in dünne Scheiben schneiden und einschichten.','Sahne und Milch mit Salz, Pfeffer und Muskat würzen und darübergießen.','Käse darüber und etwa 50 Minuten backen.'] },
+  { id: 'putengeschnetzeltes', name: 'Putengeschnetzeltes mit Reis', emoji: '🍗', minuten: 30, ernaehrung: 'alles', allergene: ['Milch'],
+    zutaten: [['Putenbrust','400 g'],['Champignons','250 g'],['Zwiebel','1'],['Sahne','200 ml'],['Reis','250 g']],
+    schritte: ['Reis kochen.','Pute in Streifen schneiden und rundum durchbraten, herausnehmen.','Zwiebel und Pilze anbraten, Sahne angießen.','Fleisch zurück in die Soße geben und kurz erhitzen.'] },
+  { id: 'kichererbsencurry', name: 'Kichererbsen-Curry', emoji: '🥘', minuten: 30, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Kichererbsen','2 Dosen'],['Spinat','200 g'],['Tomaten','1 Dose'],['Kokosmilch','1 Dose'],['Zwiebel','1'],['Reis','250 g']],
+    schritte: ['Reis kochen.','Zwiebel in Öl anschwitzen, Currypulver kurz mitrösten.','Kichererbsen, Tomaten und Kokosmilch dazugeben, 15 Minuten köcheln.','Spinat unterrühren und zusammenfallen lassen.'] },
+  { id: 'bohnenburger', name: 'Bohnen-Burger', emoji: '🍔', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei'],
+    zutaten: [['Kidneybohnen','1 Dose'],['Haferflocken','80 g'],['Eier','1'],['Burgerbrötchen','4'],['Salat','4 Blätter'],['Tomaten','2']],
+    schritte: ['Bohnen abtropfen und grob zerdrücken.','Mit Haferflocken, Ei und Gewürzen zu 4 Patties formen.','In Öl von beiden Seiten knusprig braten.','Brötchen mit Salat, Tomate und Patty belegen.'] },
+  { id: 'ofenhaehnchen', name: 'Ofenhähnchen mit Gemüse', emoji: '🍗', minuten: 55, ernaehrung: 'alles', allergene: [],
+    zutaten: [['Hähnchenschenkel','4'],['Kartoffeln','600 g'],['Karotten','3'],['Zwiebeln','2'],['Paprikapulver','2 TL']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Gemüse in Stücke schneiden und mit Öl und Salz auf ein Blech geben.','Hähnchen mit Paprikapulver und Salz einreiben und daraufsetzen.','Etwa 45 Minuten backen, bis das Fleisch vollständig durchgegart ist.'] },
+  { id: 'pfannengyros', name: 'Halloumi-Gemüse-Pfanne', emoji: '🧀', minuten: 20, ernaehrung: 'vegetarisch', allergene: ['Milch'],
+    zutaten: [['Halloumi','250 g'],['Zucchini','1'],['Paprika','1'],['Kirschtomaten','200 g'],['Couscous','200 g']],
+    schritte: ['Couscous mit gleicher Menge kochendem Wasser übergießen und quellen lassen.','Halloumi in Scheiben von beiden Seiten goldbraun braten.','Gemüse würfeln und anbraten.','Alles zusammen servieren.'] },
+  { id: 'kaiserschmarrn', name: 'Kaiserschmarrn mit Apfelmus', emoji: '🥞', minuten: 25, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Mehl','200 g'],['Eier','4'],['Milch','300 ml'],['Butter','2 EL'],['Apfelmus','1 Glas'],['Puderzucker','2 EL']],
+    schritte: ['Mehl, Eigelb und Milch verrühren, Eiweiß steif schlagen und unterheben.','Teig in Butter stocken lassen, wenden.','Mit zwei Gabeln in Stücke reißen und kurz weiterbraten.','Mit Puderzucker und Apfelmus servieren.'] }
+
+  ,{ id: 'bolognese', name: 'Spaghetti Bolognese', emoji: '🍝', minuten: 40, ernaehrung: 'alles', allergene: ['Gluten','Sellerie'],
+    zutaten: [['Spaghetti','400 g'],['Hackfleisch','400 g'],['Tomaten','2 Dosen'],['Zwiebel','1'],['Karotten','1'],['Tomatenmark','2 EL']],
+    schritte: ['Zwiebel und Karotte fein würfeln.','Hack krümelig und vollständig durchbraten, Gemüse und Tomatenmark kurz mitbraten.','Tomaten dazugeben, würzen und 25 Minuten köcheln lassen.','Spaghetti kochen und mit der Soße servieren.'] },
+  { id: 'carbonara', name: 'Spaghetti Carbonara', emoji: '🥓', minuten: 20, ernaehrung: 'alles', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Spaghetti','400 g'],['Speckwürfel','150 g'],['Eier','3'],['Parmesan','80 g']],
+    schritte: ['Spaghetti in Salzwasser kochen.','Speck knusprig braten, Pfanne vom Herd nehmen.','Eier mit geriebenem Parmesan und viel Pfeffer verquirlen.','Heiße Nudeln mit Speck mischen, Eiermasse unterrühren und mit etwas Nudelwasser cremig rühren, bis die Eier gestockt und cremig sind.'] },
+  { id: 'pestonudeln', name: 'Nudeln mit Pesto', emoji: '🌿', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch','Nüsse'],
+    zutaten: [['Nudeln','400 g'],['Pesto','1 Glas'],['Kirschtomaten','200 g'],['Parmesan','50 g']],
+    schritte: ['Nudeln nach Packungsangabe kochen.','Tomaten halbieren.','Nudeln abgießen und mit Pesto und Tomaten mischen.','Mit Parmesan bestreuen.'] },
+  { id: 'aglioolio', name: 'Spaghetti Aglio e Olio', emoji: '🧄', minuten: 15, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Spaghetti','400 g'],['Knoblauch','4 Zehen'],['Olivenöl','6 EL'],['Petersilie','1 Bund'],['Chili','1']],
+    schritte: ['Spaghetti kochen.','Knoblauch in Scheiben schneiden und in Olivenöl bei kleiner Hitze goldgelb werden lassen.','Chili und gehackte Petersilie dazugeben.','Nudeln darin schwenken und salzen.'] },
+  { id: 'ofenfeta', name: 'Ofen-Feta-Pasta', emoji: '🧀', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Feta','200 g'],['Kirschtomaten','500 g'],['Nudeln','400 g'],['Knoblauch','2 Zehen'],['Olivenöl','4 EL']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Tomaten in eine Form geben, Feta in die Mitte, mit Öl und Knoblauch beträufeln.','25 Minuten backen, währenddessen Nudeln kochen.','Feta und Tomaten zerdrücken, verrühren und mit den Nudeln mischen.'] },
+  { id: 'nuggets', name: 'Hähnchen-Nuggets mit Kartoffelecken', emoji: '🍗', minuten: 40, ernaehrung: 'alles', allergene: ['Gluten','Ei'],
+    zutaten: [['Hähnchen','500 g'],['Cornflakes','100 g'],['Eier','2'],['Kartoffeln','800 g']],
+    schritte: ['Ofen auf 200 °C vorheizen. Kartoffeln in Spalten schneiden, mit Öl und Salz aufs Blech.','Hähnchen in Stücke schneiden, durch Ei ziehen und in zerdrückten Cornflakes wenden.','Nuggets mit aufs Blech legen.','Etwa 25 Minuten backen, bis alles knusprig und das Fleisch durch ist.'] },
+  { id: 'frikassee', name: 'Hühnerfrikassee mit Reis', emoji: '🍲', minuten: 40, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Hähnchen','400 g'],['Champignons','200 g'],['Erbsen','150 g'],['Sahne','100 ml'],['Reis','250 g'],['Mehl','2 EL']],
+    schritte: ['Reis kochen. Hähnchen in 600 ml Brühe 15 Minuten garziehen lassen, in Stücke schneiden.','Butter schmelzen, Mehl einrühren und mit der Brühe aufgießen.','Pilze, Erbsen und Sahne dazugeben, 5 Minuten köcheln.','Fleisch dazugeben und mit Zitrone abschmecken.'] },
+  { id: 'koenigsberger', name: 'Königsberger Klopse', emoji: '🍽️', minuten: 50, ernaehrung: 'alles', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Hackfleisch','500 g'],['Brötchen','1'],['Eier','1'],['Kapern','2 EL'],['Sahne','100 ml'],['Kartoffeln','800 g']],
+    schritte: ['Kartoffeln kochen.','Hack mit eingeweichtem Brötchen, Ei, Salz und Pfeffer verkneten, Klopse formen.','Klopse in 800 ml leicht siedender Brühe 15 Minuten garen.','Brühe mit Mehlschwitze binden, Sahne und Kapern dazu, Klopse wieder hineingeben.'] },
+  { id: 'senfeier', name: 'Senfeier mit Kartoffeln', emoji: '🥚', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Ei','Senf','Milch','Gluten'],
+    zutaten: [['Eier','8'],['Kartoffeln','800 g'],['Senf','3 EL'],['Milch','400 ml'],['Mehl','2 EL'],['Butter','2 EL']],
+    schritte: ['Kartoffeln kochen, Eier 9 Minuten hart kochen und pellen.','Butter schmelzen, Mehl einrühren, Milch nach und nach dazugeben.','Senf einrühren und mit Salz und Zucker abschmecken.','Eier halbieren und mit Soße und Kartoffeln servieren.'] },
+  { id: 'bratwurstkraut', name: 'Bratwurst mit Sauerkraut und Püree', emoji: '🌭', minuten: 35, ernaehrung: 'alles', allergene: ['Milch'],
+    zutaten: [['Bratwurst','4'],['Sauerkraut','1 Dose'],['Kartoffeln','800 g'],['Milch','150 ml'],['Butter','2 EL']],
+    schritte: ['Kartoffeln kochen und mit Milch und Butter zu Püree stampfen.','Sauerkraut mit etwas Wasser 15 Minuten köcheln.','Bratwürste rundum durchbraten.','Alles zusammen servieren.'] },
+  { id: 'leberkaese', name: 'Leberkäse mit Spiegelei und Bratkartoffeln', emoji: '🍳', minuten: 30, ernaehrung: 'alles', allergene: ['Ei'],
+    zutaten: [['Leberkäse','4 Scheiben'],['Eier','4'],['Kartoffeln','800 g gekocht'],['Zwiebel','1']],
+    schritte: ['Kartoffeln in Scheiben schneiden und mit Zwiebel knusprig braten.','Leberkäse von beiden Seiten anbraten.','Spiegeleier braten.','Zusammen servieren.'] },
+  { id: 'tofupfanne', name: 'Tofu-Gemüse-Pfanne', emoji: '🥦', minuten: 25, ernaehrung: 'vegan', allergene: ['Soja'],
+    zutaten: [['Tofu','400 g'],['Brokkoli','1'],['Paprika','1'],['Karotten','2'],['Sojasoße','4 EL'],['Reis','250 g']],
+    schritte: ['Reis kochen.','Tofu würfeln, trocken tupfen und rundum knusprig braten.','Gemüse klein schneiden und mitbraten.','Mit Sojasoße ablöschen und mit Reis servieren.'] },
+  { id: 'falafelbowl', name: 'Falafel-Bowl', emoji: '🧆', minuten: 25, ernaehrung: 'vegan', allergene: ['Sesam'],
+    zutaten: [['Falafel','12'],['Couscous','200 g'],['Gurke','1'],['Tomaten','2'],['Hummus','200 g']],
+    schritte: ['Couscous mit gleicher Menge kochendem Wasser übergießen und quellen lassen.','Falafel nach Packungsangabe erwärmen.','Gurke und Tomaten würfeln.','Alles in Schüsseln anrichten, Hummus dazu.'] },
+  { id: 'burritobowl', name: 'Burrito-Bowl', emoji: '🥑', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Milch'],
+    zutaten: [['Reis','250 g'],['Kidneybohnen','1 Dose'],['Mais','1 Dose'],['Avocado','2'],['Tomaten','2'],['Käse','100 g']],
+    schritte: ['Reis kochen.','Bohnen und Mais abgießen und mit Kreuzkümmel erwärmen.','Avocado und Tomaten würfeln.','Alles in Schüsseln anrichten und mit Käse bestreuen.'] },
+  { id: 'fajitas', name: 'Hähnchen-Fajitas', emoji: '🌯', minuten: 30, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Hähnchen','500 g'],['Paprika','3'],['Zwiebeln','2'],['Tortillas','8'],['Schmand','200 g']],
+    schritte: ['Hähnchen in Streifen schneiden, mit Paprikapulver und Kreuzkümmel würzen.','Fleisch scharf und vollständig durchbraten.','Paprika und Zwiebeln in Streifen dazugeben und mitbraten.','In warmen Tortillas mit Schmand servieren.'] },
+  { id: 'enchiladas', name: 'Enchiladas', emoji: '🌮', minuten: 45, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Tortillas','8'],['Kidneybohnen','1 Dose'],['Mais','1 Dose'],['Tomaten','1 Dose passiert'],['Käse','150 g'],['Paprika','1']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Bohnen, Mais und gewürfelte Paprika mischen und würzen.','Tortillas füllen, aufrollen und in eine Form legen.','Mit Tomatensoße und Käse bedecken und 20 Minuten backen.'] },
+  { id: 'griechischersalat', name: 'Griechischer Salat mit Brot', emoji: '🥗', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Milch','Gluten'],
+    zutaten: [['Gurke','1'],['Tomaten','4'],['Feta','200 g'],['Oliven','100 g'],['Zwiebel','1'],['Brot','1']],
+    schritte: ['Gurke, Tomaten und Zwiebel in Stücke schneiden.','Feta würfeln, Oliven dazugeben.','Mit Olivenöl, Essig, Oregano und Salz anmachen.','Mit Brot servieren.'] },
+  { id: 'caesar', name: 'Caesar Salad mit Hähnchen', emoji: '🥬', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten','Milch','Ei','Fisch'],
+    zutaten: [['Römersalat','2'],['Hähnchen','300 g'],['Parmesan','50 g'],['Croutons','1 Packung'],['Caesar-Dressing','1 Flasche']],
+    schritte: ['Hähnchen würzen und vollständig durchbraten, in Streifen schneiden.','Salat waschen und klein zupfen.','Mit Dressing mischen.','Hähnchen, Croutons und Parmesan darüber geben.'] },
+  { id: 'minestrone', name: 'Minestrone', emoji: '🍲', minuten: 40, ernaehrung: 'vegan', allergene: ['Gluten','Sellerie'],
+    zutaten: [['Karotten','2'],['Zucchini','1'],['Kartoffeln','2'],['Tomaten','1 Dose'],['Gemüsebrühe','1,2 l'],['Suppennudeln','100 g']],
+    schritte: ['Gemüse klein würfeln und in Öl anschwitzen.','Tomaten und Brühe dazugeben, 20 Minuten köcheln.','Nudeln dazugeben und 8 Minuten mitkochen.','Mit Salz, Pfeffer und Kräutern abschmecken.'] },
+  { id: 'huehnersuppe', name: 'Hühnersuppe mit Nudeln', emoji: '🍜', minuten: 60, ernaehrung: 'alles', allergene: ['Gluten','Sellerie'],
+    zutaten: [['Hähnchenschenkel','2'],['Karotten','2'],['Sellerie','¼ Knolle'],['Lauch','1'],['Suppennudeln','150 g']],
+    schritte: ['Hähnchen mit 1,5 l Wasser und Salz aufkochen und 40 Minuten köcheln, bis es durch ist.','Fleisch herausnehmen, von den Knochen lösen und zerkleinern.','Gemüse würfeln und 10 Minuten in der Brühe garen.','Nudeln und Fleisch dazugeben und fertig garen.'] },
+  { id: 'gulaschsuppe', name: 'Gulaschsuppe', emoji: '🥣', minuten: 70, ernaehrung: 'alles', allergene: [],
+    zutaten: [['Rindfleisch','400 g'],['Zwiebeln','3'],['Paprika','2'],['Kartoffeln','3'],['Tomatenmark','2 EL']],
+    schritte: ['Fleisch klein würfeln und scharf anbraten, Zwiebeln dazugeben.','Tomatenmark und Paprikapulver kurz mitrösten, mit 1,2 l Wasser auffüllen.','40 Minuten köcheln.','Kartoffeln und Paprika würfeln, dazugeben und 20 Minuten weitergaren.'] },
+  { id: 'brokkolisuppe', name: 'Brokkoli-Käse-Suppe', emoji: '🥦', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Milch','Sellerie'],
+    zutaten: [['Brokkoli','2'],['Kartoffeln','2'],['Zwiebel','1'],['Gemüsebrühe','1 l'],['Schmelzkäse','150 g']],
+    schritte: ['Zwiebel und Kartoffeln würfeln und anschwitzen.','Brokkoli und Brühe dazugeben, 15 Minuten kochen.','Pürieren.','Schmelzkäse einrühren und abschmecken.'] },
+  { id: 'seelachs', name: 'Seelachs mit Dillkartoffeln', emoji: '🐟', minuten: 30, ernaehrung: 'alles', allergene: ['Fisch','Milch'],
+    zutaten: [['Seelachs','4 Filets'],['Kartoffeln','800 g'],['Dill','1 Bund'],['Butter','2 EL'],['Zitrone','1']],
+    schritte: ['Kartoffeln kochen.','Fisch salzen und in Butter von jeder Seite 3 bis 4 Minuten braten, bis er durch ist.','Dill hacken.','Kartoffeln in Butter und Dill schwenken, mit Zitrone servieren.'] },
+  { id: 'lachsnudeln', name: 'Lachs-Sahne-Nudeln', emoji: '🍝', minuten: 25, ernaehrung: 'alles', allergene: ['Fisch','Gluten','Milch'],
+    zutaten: [['Nudeln','400 g'],['Lachs','300 g'],['Sahne','200 ml'],['Spinat','150 g'],['Zitrone','½']],
+    schritte: ['Nudeln kochen.','Lachs würfeln und kurz anbraten.','Sahne und Spinat dazugeben und einkochen, bis der Lachs durch ist.','Mit Zitrone abschmecken und mit den Nudeln mischen.'] },
+  { id: 'quiche', name: 'Gemüse-Quiche', emoji: '🥧', minuten: 60, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Mürbeteig','1 Rolle'],['Eier','3'],['Sahne','200 ml'],['Lauch','1'],['Käse','100 g'],['Paprika','1']],
+    schritte: ['Ofen auf 180 °C vorheizen, Teig in eine Form legen.','Lauch und Paprika klein schneiden und kurz andünsten.','Eier mit Sahne, Käse, Salz und Pfeffer verquirlen.','Gemüse auf den Teig geben, Guss darüber und 40 Minuten backen.'] },
+  { id: 'semmelknoedel', name: 'Semmelknödel mit Pilzrahm', emoji: '🍄', minuten: 45, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Semmelknödel','1 Packung'],['Champignons','400 g'],['Zwiebel','1'],['Sahne','200 ml'],['Petersilie','½ Bund']],
+    schritte: ['Knödel nach Packungsangabe garen.','Pilze in Scheiben schneiden und mit Zwiebel kräftig anbraten.','Sahne angießen und einkochen lassen.','Mit Petersilie, Salz und Pfeffer abschmecken.'] },
+  { id: 'hacknudelauflauf', name: 'Nudelauflauf mit Hack', emoji: '🧀', minuten: 50, ernaehrung: 'alles', allergene: ['Gluten','Milch'],
+    zutaten: [['Nudeln','400 g'],['Hackfleisch','400 g'],['Tomaten','1 Dose'],['Sahne','100 ml'],['Käse','150 g']],
+    schritte: ['Ofen auf 200 °C vorheizen. Nudeln bissfest kochen.','Hack vollständig durchbraten, Tomaten und Sahne dazugeben, würzen.','Mit den Nudeln mischen und in eine Form geben.','Käse darüber und 20 Minuten überbacken.'] },
+  { id: 'waffeln', name: 'Waffeln mit Obst', emoji: '🧇', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Mehl','250 g'],['Eier','3'],['Milch','250 ml'],['Butter','125 g'],['Zucker','75 g'],['Obst','nach Wahl']],
+    schritte: ['Butter schmelzen und mit Zucker und Eiern verrühren.','Mehl und Milch abwechselnd unterrühren.','Im Waffeleisen goldbraun backen.','Mit Obst servieren.'] },
+  { id: 'griessbrei', name: 'Grießbrei mit Apfelmus', emoji: '🥣', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Milch','1 l'],['Grieß','100 g'],['Zucker','3 EL'],['Apfelmus','1 Glas']],
+    schritte: ['Milch mit Zucker aufkochen.','Grieß einrieseln lassen und unter Rühren 5 Minuten quellen lassen.','Kurz ruhen lassen.','Mit Apfelmus und Zimt servieren.'] },
+  { id: 'apfelpfannkuchen', name: 'Apfelpfannkuchen', emoji: '🍎', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Mehl','250 g'],['Eier','3'],['Milch','400 ml'],['Äpfel','3'],['Butter','3 EL'],['Zimt','1 TL']],
+    schritte: ['Teig aus Mehl, Eiern, Milch und einer Prise Salz rühren.','Äpfel in dünne Scheiben schneiden.','Apfelscheiben in Butter anbraten, Teig darübergießen.','Von beiden Seiten goldbraun backen, mit Zimt und Zucker bestreuen.'] },
+  { id: 'gebratenenudelnhuhn', name: 'Gebratene Nudeln mit Hähnchen', emoji: '🍜', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten','Soja','Ei'],
+    zutaten: [['Mie-Nudeln','250 g'],['Hähnchen','300 g'],['Karotten','2'],['Paprika','1'],['Sojasoße','4 EL']],
+    schritte: ['Nudeln nach Packungsangabe garen.','Hähnchen in Streifen schneiden und scharf und vollständig durchbraten.','Gemüse in Streifen dazugeben und mitbraten.','Nudeln und Sojasoße dazugeben und durchschwenken.'] },
+  { id: 'suesssauer', name: 'Hähnchen süß-sauer', emoji: '🍍', minuten: 35, ernaehrung: 'alles', allergene: ['Soja'],
+    zutaten: [['Hähnchen','400 g'],['Ananas','1 Dose'],['Paprika','2'],['Ketchup','4 EL'],['Sojasoße','2 EL'],['Reis','250 g']],
+    schritte: ['Reis kochen.','Hähnchen in Stücke schneiden und vollständig durchbraten.','Paprika und Ananas dazugeben.','Ketchup, Sojasoße, Essig und etwas Ananassaft verrühren, dazugeben und kurz einkochen.'] },
+  { id: 'bulgursalat', name: 'Bulgursalat', emoji: '🥗', minuten: 25, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Bulgur','200 g'],['Tomaten','3'],['Gurke','1'],['Petersilie','1 Bund'],['Zitrone','1'],['Frühlingszwiebeln','3']],
+    schritte: ['Bulgur mit kochendem Wasser übergießen und 15 Minuten quellen lassen.','Gemüse und Petersilie fein hacken.','Alles mischen.','Mit Zitrone, Olivenöl, Salz und Pfeffer abschmecken.'] },
+  { id: 'mexreis', name: 'Mexikanische Reispfanne', emoji: '🌶️', minuten: 30, ernaehrung: 'alles', allergene: [],
+    zutaten: [['Reis','200 g'],['Hackfleisch','300 g'],['Kidneybohnen','1 Dose'],['Mais','1 Dose'],['Paprika','1'],['Tomaten','1 Dose']],
+    schritte: ['Hack krümelig und vollständig durchbraten.','Paprika dazugeben und mitbraten.','Reis, Tomaten und 400 ml Wasser dazugeben, 20 Minuten köcheln.','Bohnen und Mais unterheben und würzen.'] },
+  { id: 'linsenspaetzle', name: 'Linsen mit Spätzle und Saitenwürstle', emoji: '🍲', minuten: 45, ernaehrung: 'alles', allergene: ['Gluten','Ei','Sellerie'],
+    zutaten: [['Linsen','250 g'],['Spätzle','500 g'],['Wiener Würstchen','4'],['Karotten','1'],['Zwiebel','1'],['Essig','2 EL']],
+    schritte: ['Zwiebel und Karotte würfeln, anschwitzen, Linsen und 700 ml Brühe dazugeben.','30 Minuten köcheln, mit Essig abschmecken.','Spätzle nach Packungsangabe zubereiten.','Würstchen erwärmen und alles zusammen servieren.'] },
+  { id: 'chickencurryveg', name: 'Rote-Linsen-Dal mit Reis', emoji: '🍛', minuten: 30, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Linsen','250 g'],['Tomaten','1 Dose'],['Zwiebel','1'],['Ingwer','1 Stück'],['Reis','250 g']],
+    schritte: ['Reis kochen.','Zwiebel und Ingwer fein hacken und mit Currypulver in Öl anbraten.','Linsen, Tomaten und 600 ml Wasser dazugeben.','20 Minuten köcheln, bis die Linsen zerfallen.'] }
+];
+const ALLERGENE = ['Gluten','Milch','Ei','Nüsse','Erdnüsse','Soja','Fisch','Sellerie','Senf','Sesam'];
+const GRUNDVORRAT = ['salz','pfeffer','öl','olivenöl','wasser','zucker','puderzucker','paprikapulver','currypulver','currypaste','zimt','oregano','essig','gyrosgewürz','chili','kreuzkümmel','honig','ketchup','senf','tomatenmark'];
+const ERNAEHRUNG = { alles: 'Alles', vegetarisch: 'Vegetarisch', vegan: 'Vegan' };
+
+// ===== Symbole =====
+const SYM = {
+  filter: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  zurueck: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  x: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  herz: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+  herzVoll: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+  herzLeer: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+  uhr: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  uhrGross: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  muell: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  haken: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+  kreis: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>',
+  kochen: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20"/><path d="M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/></svg>',
+  vorrat: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 9H5z"/><path d="M8 10l4-6 4 6"/></svg>',
+  einkauf: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H6.5"/></svg>',
+  woche: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  favoriten: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>'
+};
+
+// ===== Gespeicherte Daten (bleiben im Browser) =====
+function standard() {
+  return { vorrat: [], einkauf: [], favoriten: [], name: '', geraet: '', quelle: 'vorrat', plan: 'eins', wochenplan: [], gesperrt: [], verlauf: [],
+           filter: { maxMinuten: 0, ernaehrung: 'alles', allergene: [], ausgeschlossen: '', maxFehlend: -1 } };
+}
+function laden() {
+  try {
+    const roh = JSON.parse(localStorage.getItem('restematch') || '{}');
+    const s = Object.assign(standard(), roh);
+    s.filter = Object.assign(standard().filter, roh.filter || {});
+    return s;
+  } catch (e) { return standard(); }
+}
+const S = laden();
+if (!S.v3) { if (S.filter.maxFehlend === 2) S.filter.maxFehlend = -1; S.v3 = true; try { localStorage.setItem('restematch', JSON.stringify(S)); } catch (e) {} }
+function speichern() { try { localStorage.setItem('restematch', JSON.stringify(S)); } catch (e) {} }
+if (!S.geraet) {
+  S.geraet = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)).toUpperCase();
+  speichern();
+}
+const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ===== Zustand der Oberfläche =====
+const U = {
+  tab: 'kochen', ansicht: 'start', modus: 'allein', filterOffen: false,
+  online: false, stapel: [], index: 0, stimmen: {}, treffer: [],
+  code: null, karten: [], mitglieder: [], jaStimmen: [], phase: null,
+  fehler: '', laedt: false, codeEingabe: '', trotzdem: false,
+  rezept: null, hinzugefuegt: false, abschluss: false, auswahl: [], kopiert: false,
+  anzahl: 1, planIds: [], planGespeichert: false, gruppeVerarbeitet: false, bewertung: null
+};
+let poll = null;
+let animiert = false;
+
+// ===== Hilfsfunktionen =====
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const normiert = t => String(t).toLowerCase().trim();
+function passt(a, b) {
+  const x = normiert(a), y = normiert(b);
+  if (x.length < 2 || y.length < 2) return false;
+  return x.startsWith(y) || y.startsWith(x);
+}
+const istGrund = n => GRUNDVORRAT.includes(normiert(n));
+const istVorhanden = n => istGrund(n) || S.vorrat.some(z => passt(z.name, n));
+const rezeptVon = id => REZEPTE.find(r => r.id === id);
+const teilen = t => t.split(',').map(s => s.trim()).filter(Boolean);
+
+function mitgliedKennung(name) {
+  let zahl = 0;
+  for (const z of normiert(name)) zahl = (zahl * 31 + z.codePointAt(0)) & 0xFFFFFF;
+  return S.geraet + '-' + zahl;
+}
+function zufallsCode() {
+  const z = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = '';
+  for (let i = 0; i < 6; i++) c += z[Math.floor(Math.random() * z.length)];
+  return c;
+}
+function resteText(v) {
+  if (v.vorhanden.length === 0) return `${v.fehlend.length} Zutaten`;
+  const r = v.vorhanden.length === 1 ? 'Nutzt 1 Rest' : `Nutzt ${v.vorhanden.length} Reste`;
+  if (v.fehlend.length === 0) return r + ', nichts fehlt';
+  if (v.fehlend.length === 1) return r + ', 1 Zutat fehlt';
+  return r + `, ${v.fehlend.length} Zutaten fehlen`;
+}
+
+function vorschlaege(quelle = S.quelle) {
+  const f = S.filter;
+  const aus = teilen(f.ausgeschlossen);
+  const liste = [];
+  for (const r of REZEPTE) {
+    if (S.gesperrt.includes(r.id)) continue;
+    if (f.maxMinuten > 0 && r.minuten > f.maxMinuten) continue;
+    if (f.ernaehrung === 'vegan' && r.ernaehrung !== 'vegan') continue;
+    if (f.ernaehrung === 'vegetarisch' && r.ernaehrung === 'alles') continue;
+    if (r.allergene.some(a => f.allergene.includes(a))) continue;
+    if (r.zutaten.some(([n]) => aus.some(a => passt(a, n)))) continue;
+    const wichtige = r.zutaten.map(([n]) => n).filter(n => !istGrund(n));
+    const vorhanden = wichtige.filter(n => S.vorrat.some(z => passt(z.name, n)));
+    const fehlend = wichtige.filter(n => !S.vorrat.some(z => passt(z.name, n)));
+    if (f.maxFehlend >= 0 && fehlend.length > f.maxFehlend) continue;
+    const baldWeg = S.vorrat.filter(z => z.baldWeg && wichtige.some(n => passt(z.name, n))).length;
+    liste.push({ rezept: r, vorhanden, fehlend, baldWeg, zufall: Math.random() });
+  }
+  // Gerichte, die Reste verbrauchen, zuerst (bald-weg-Reste zählen dreifach), der Rest gemischt
+  // Kürzlich gegessene Gerichte machen Pause und kommen nur ganz hinten, falls sonst zu wenig da ist
+  const punkte = v => v.baldWeg * 3 + v.vorhanden.length + (S.favoriten.includes(v.rezept.id) ? 2 : 0);
+  const sortiert = l => l.sort((a, b) => (punkte(b) - punkte(a)) || (a.zufall - b.zufall));
+  return sortiert(liste.filter(v => !kuerzlich(v.rezept.id))).concat(sortiert(liste.filter(v => kuerzlich(v.rezept.id))));
+}
+const PAUSE_TAGE = 21;
+function kuerzlich(id) {
+  const grenze = Date.now() - PAUSE_TAGE * 86400000;
+  return S.verlauf.some(v => v.id === id && v.t > grenze);
+}
+function merkeGegessen(ids) {
+  const jetzt = Date.now();
+  for (const id of ids) { S.verlauf = S.verlauf.filter(v => v.id !== id); S.verlauf.push({ id, t: jetzt }); }
+  S.verlauf = S.verlauf.filter(v => v.t > jetzt - 120 * 86400000);
+  speichern();
+}
+function sperren(ids) {
+  for (const id of ids) if (!S.gesperrt.includes(id) && !S.favoriten.includes(id)) S.gesperrt.push(id);
+  speichern();
+}
+const deckGroesse = () => S.plan === 'woche' ? 30 : 20;
+const planAnzahl = () => S.plan === 'woche' ? 7 : 1;
+const TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+function tagName(i) { return TAGE[(new Date().getDay() + i) % 7]; }
+function planEinkauf(ids) {
+  for (const id of ids) {
+    const r = rezeptVon(id);
+    if (!r) continue;
+    for (const [n] of r.zutaten) {
+      if (istVorhanden(n)) continue;
+      if (!S.einkauf.some(x => !x.erledigt && passt(x.name, n))) S.einkauf.push({ id: neueId(), name: n, erledigt: false });
+    }
+  }
+  speichern();
+}
+function karteZuVorschlag(k) {
+  const r = rezeptVon(k.rezeptId);
+  return r ? { rezept: r, vorhanden: k.vorhanden || [], fehlend: k.fehlend || [], baldWeg: k.baldWeg || 0 } : null;
+}
+
+// ===== Server =====
+async function api(pfad, opt = {}) {
+  const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
+  if (opt.prefer) headers.Prefer = opt.prefer;
+  const antwort = await fetch(`${SUPABASE_URL}/rest/v1/${pfad}`, {
+    method: opt.method || 'GET', headers, body: opt.body ? JSON.stringify(opt.body) : undefined
+  });
+  if (!antwort.ok) throw new Error('Status ' + antwort.status);
+  const text = await antwort.text();
+  return text ? JSON.parse(text) : null;
+}
+const VERBINDUNG = 'Keine Verbindung zum Server. Prüf dein Internet und versuch es nochmal.';
+
+function pollStart(fn) { pollStop(); fn(); poll = setInterval(fn, 3000); }
+function pollStop() { if (poll) { clearInterval(poll); poll = null; } }
+
+// ===== Aktionen =====
+function zurStart() {
+  pollStop();
+  Object.assign(U, { ansicht: 'start', fehler: '', laedt: false, phase: null, code: null, trotzdem: false, kopiert: false });
+  render();
+}
+
+function soloStarten() {
+  Object.assign(U, { online: false, stapel: vorschlaege().slice(0, deckGroesse()), index: 0, stimmen: {}, treffer: [], ansicht: 'wischen', anzahl: planAnzahl(), planGespeichert: false });
+  render();
+}
+
+async function gruppeStarten() {
+  Object.assign(U, { ansicht: 'gruppe', code: null, fehler: '', mitglieder: [], kopiert: false });
+  render();
+  const vs = vorschlaege().slice(0, deckGroesse());
+  const anzahl = planAnzahl();
+  if (!vs.length) { U.fehler = 'Keine passenden Gerichte gefunden. Lockere die Filter oder ergänze deinen Vorrat.'; render(); return; }
+  const karten = vs.map(v => ({ rezeptId: v.rezept.id, vorhanden: v.vorhanden, fehlend: v.fehlend, baldWeg: v.baldWeg }));
+  const code = zufallsCode();
+  try {
+    try {
+      await api('gruppen', { method: 'POST', body: { code, karten, anzahl }, prefer: 'return=minimal' });
+    } catch (e) {
+      await api('gruppen', { method: 'POST', body: { code, karten }, prefer: 'return=minimal' });
+    }
+    U.anzahl = anzahl;
+    await api('mitglieder', { method: 'POST', body: { code, geraet_id: mitgliedKennung(S.name), name: S.name.trim() },
+                              prefer: 'resolution=ignore-duplicates,return=minimal' });
+    U.code = code;
+    U.karten = karten;
+    pollStart(async () => {
+      try { U.mitglieder = await api(`mitglieder?code=eq.${code}&select=geraet_id,name,fertig`) || []; } catch (e) {}
+      if (U.ansicht === 'gruppe') render();
+    });
+  } catch (e) { U.fehler = VERBINDUNG; }
+  render();
+}
+
+async function beitreten() {
+  const code = U.codeEingabe.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 6) return;
+  U.laedt = true; U.fehler = ''; render();
+  try {
+    let zeilen;
+    try { zeilen = await api(`gruppen?code=eq.${code}&select=karten,anzahl`); }
+    catch (e) { zeilen = await api(`gruppen?code=eq.${code}&select=karten`); }
+    if (!zeilen || !zeilen.length) {
+      U.fehler = 'Diese Gruppe gibt es nicht. Prüf den Code.';
+    } else {
+      await api('mitglieder', { method: 'POST', body: { code, geraet_id: mitgliedKennung(S.name), name: S.name.trim() },
+                                prefer: 'resolution=ignore-duplicates,return=minimal' });
+      U.code = code;
+      U.karten = zeilen[0].karten;
+      U.anzahl = zeilen[0].anzahl || 1;
+      onlineWischen();
+      U.laedt = false;
+      return;
+    }
+  } catch (e) { U.fehler = VERBINDUNG; }
+  U.laedt = false;
+  render();
+}
+
+function onlineWischen() {
+  pollStop();
+  Object.assign(U, { online: true, stapel: U.karten.map(karteZuVorschlag).filter(Boolean), index: 0, stimmen: {}, phase: null, ansicht: 'wischen', planGespeichert: false });
+  render();
+}
+
+function entscheiden(ja) {
+  if (animiert || U.index >= U.stapel.length) return;
+  animiert = true;
+  const k = document.getElementById('karte');
+  if (k) {
+    k.style.transition = 'transform .25s ease-out';
+    k.style.transform = `translateX(${ja ? 700 : -700}px) rotate(${ja ? 20 : -20}deg)`;
+  }
+  setTimeout(() => {
+    animiert = false;
+    const v = U.stapel[U.index];
+    U.stimmen[v.rezept.id] = ja;
+    if (!U.online && !ja) sperren([v.rezept.id]);
+    U.index++;
+    if (!U.online && ja && U.anzahl === 1) { U.treffer = [v]; U.ansicht = 'ergebnis'; render(); return; }
+    if (!U.online && U.anzahl > 1 && U.index >= U.stapel.length) {
+      U.treffer = U.stapel.filter(x => U.stimmen[x.rezept.id]).slice(0, U.anzahl);
+      U.ansicht = 'ergebnis'; render(); return;
+    }
+    if (U.online && U.index >= U.stapel.length) { senden(); return; }
+    render();
+  }, 250);
+}
+
+async function senden() {
+  U.phase = 'senden'; render();
+  const id = mitgliedKennung(S.name);
+  try {
+    const liste = Object.entries(U.stimmen).map(([rezept_id, ja]) => ({ code: U.code, geraet_id: id, rezept_id, ja }));
+    if (liste.length) await api('stimmen', { method: 'POST', body: liste, prefer: 'resolution=ignore-duplicates,return=minimal' });
+    await api(`mitglieder?code=eq.${U.code}&geraet_id=eq.${encodeURIComponent(id)}`,
+              { method: 'PATCH', body: { fertig: true }, prefer: 'return=minimal' });
+    Object.assign(U, { phase: null, ansicht: 'ergebnis', trotzdem: false, mitglieder: [], jaStimmen: [], gruppeVerarbeitet: false });
+    const code = U.code;
+    pollStart(async () => {
+      try {
+        U.mitglieder = await api(`mitglieder?code=eq.${code}&select=geraet_id,name,fertig`) || [];
+        U.jaStimmen = await api(`stimmen?code=eq.${code}&ja=is.true&select=geraet_id,rezept_id`) || [];
+      } catch (e) {}
+      if (U.mitglieder.length && U.mitglieder.every(m => m.fertig)) pollStop();
+      if (U.ansicht === 'ergebnis') render();
+    });
+  } catch (e) {
+    U.phase = 'fehler';
+  }
+  render();
+}
+
+function gruppenErgebnis() {
+  const fertige = U.mitglieder.filter(m => m.fertig).map(m => m.geraet_id);
+  const zaehler = {};
+  for (const s of U.jaStimmen) if (fertige.includes(s.geraet_id)) zaehler[s.rezept_id] = (zaehler[s.rezept_id] || 0) + 1;
+  if (!fertige.length) return { gemeinsam: false, liste: [], zaehler, fertige };
+  const gemeinsam = U.stapel.filter(v => zaehler[v.rezept.id] === fertige.length);
+  if (gemeinsam.length) return { gemeinsam: true, liste: gemeinsam, zaehler, fertige };
+  const beliebt = U.stapel.filter(v => (zaehler[v.rezept.id] || 0) > 0)
+    .sort((a, b) => (zaehler[b.rezept.id] || 0) - (zaehler[a.rezept.id] || 0));
+  return { gemeinsam: false, liste: beliebt, zaehler, fertige };
+}
+
+async function codeTeilen() {
+  const text = `Mach mit bei ResteMatch! Unser Gruppencode: ${U.code}\n${location.href.split('#')[0]}`;
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+    await navigator.clipboard.writeText(text);
+    U.kopiert = true; render();
+  } catch (e) {}
+}
+
+// ===== Ansichten =====
+function karteHtml(v, mitId) {
+  const bald = v.baldWeg > 0
+    ? `<span class="badge">${v.baldWeg === 1 ? 'Nutzt 1 Bald-weg-Rest' : `Nutzt ${v.baldWeg} Bald-weg-Reste`}</span>` : '';
+  const ern = v.rezept.ernaehrung === 'alles' ? 'Mit Fleisch oder Fisch' : ERNAEHRUNG[v.rezept.ernaehrung];
+  return `<div class="karte" ${mitId ? 'id="karte"' : ''}>
+    ${mitId ? '<span class="stempel ja" id="st-ja">JA</span><span class="stempel nein" id="st-nein">NEIN</span>' : ''}
+    <div class="bild" aria-hidden="true">${v.rezept.emoji}</div>
+    <div class="info">${bald}
+      <div class="name">${esc(v.rezept.name)}</div>
+      <div class="meta"><span style="display:inline-flex;align-items:center;gap:6px">${SYM.uhr}${v.rezept.minuten} Min</span><span>${ern}</span></div>
+      <div class="reste">${resteText(v)}</div>
+    </div></div>`;
+}
+
+function startHtml() {
+  const bald = S.vorrat.filter(z => z.baldWeg), rest = S.vorrat.filter(z => !z.baldWeg);
+  const chips = (l, b) => `<div class="chips">${l.map(z => `<span class="chip ${b ? 'bald' : ''}">${esc(z.name)}</span>`).join('')}</div>`;
+  const online = U.modus === 'online';
+  const hatName = S.name.trim().length > 0;
+  const startOk = true;
+  const seg = (aktion, wert, text, aktiv) => `<button data-action="${aktion}" data-wert="${wert}" aria-pressed="${aktiv}">${text}</button>`;
+  return `
+    <div class="kopf"><span class="marke">ResteMatch</span>
+      <button class="rund" data-action="filter" aria-label="Filter">${SYM.filter}</button></div>
+    <h1>Was essen wir ${S.plan === 'woche' ? 'diese Woche' : 'heute'}?</h1>
+    <div class="titel-klein">Wie viele Gerichte?</div>
+    <div class="segment" role="group" aria-label="Anzahl" style="margin-top:0">
+      ${seg('plan', 'eins', 'Eins für heute', S.plan === 'eins')}${seg('plan', 'woche', 'Für die Woche (7)', S.plan === 'woche')}
+    </div>
+    ${S.vorrat.length ? `<p class="hinweis">Gerichte mit deinen Resten kommen zuerst, der Rest wird mit anderen Rezepten aufgefüllt.</p>` : `<p class="hinweis">${REZEPTE.length - S.gesperrt.length} Rezepte sind dabei. Wenn du unter „Vorrat“ Reste einträgst, kommen Gerichte damit zuerst.</p>`}
+    ${bald.length ? `<div class="titel-klein">Muss bald weg</div>${chips(bald, true)}` : ''}
+    ${rest.length ? `<div class="titel-klein">${bald.length ? 'Außerdem da' : 'Deine Reste'}</div>${chips(rest, false)}` : ''}
+    <div class="titel-klein">Wer wählt aus?</div>
+    <div class="segment" role="group" aria-label="Modus" style="margin-top:0">
+      ${seg('modus', 'allein', 'Allein', !online)}${seg('modus', 'online', 'Online-Gruppe', online)}
+    </div>
+    ${online ? `
+      <label class="feld"><span>Dein Name</span>
+        <input data-bind="name" value="${esc(S.name)}" placeholder="z. B. Mama" autocomplete="given-name"></label>
+      <button class="gross" data-action="gruppe-starten" data-braucht-name ${!hatName ? 'disabled' : ''}>Gruppe starten</button>
+      <button class="zweit" data-action="beitreten-ansicht" data-braucht-name ${!hatName ? 'disabled' : ''}>Mit Code beitreten</button>`
+    : `<button class="gross" data-action="solo">${S.plan === 'woche' ? 'Woche planen' : 'Was kochen wir?'}</button>`}
+  `;
+}
+
+function wischenHtml() {
+  const kopf = `<button class="zurueck" data-action="start">${SYM.zurueck} Zurück</button>`;
+  if (U.phase === 'senden') return kopf + `<div class="leer"><h2>Stimmen werden gesendet …</h2></div>`;
+  if (U.phase === 'fehler') return kopf + `<div class="leer"><h2>Senden hat nicht geklappt</h2>
+    <p class="leise">${VERBINDUNG}</p><button class="gross" data-action="senden">Nochmal senden</button></div>`;
+  if (!U.stapel.length) return kopf + `<div class="leer"><h2>Nichts Passendes gefunden</h2>
+    <p class="leise">Lockere die Filter oder trag mehr Zutaten in den Vorrat ein.</p></div>`;
+  if (U.index >= U.stapel.length) return kopf + `<div class="leer"><h2>Alle Karten durch</h2>
+    <p class="leise">Noch kein Treffer dabei.</p><button class="gross" data-action="nochmal">Nochmal von vorn</button></div>`;
+  const v = U.stapel[U.index];
+  return kopf + `
+    <p class="mitte leise klein">${U.online ? `Gruppe ${U.code} · ` : ''}Karte ${U.index + 1} von ${U.stapel.length}</p>
+    ${karteHtml(v, true)}
+    <div class="knoepfe">
+      <button class="knopf-rund nein" data-action="nein" aria-label="Nein">${SYM.x}</button>
+      <button class="knopf-rund ja" data-action="ja" aria-label="Ja">${SYM.herz}</button>
+    </div>
+    <p class="mitte hinweis">Nach rechts wischen heißt Ja, nach links Nein.</p>`;
+}
+
+function mitgliederHtml() {
+  const m = U.mitglieder;
+  return `<div class="box"><div class="titel-klein" style="margin-top:0">${m.length === 1 ? '1 Person dabei' : `${m.length} Personen dabei`}</div>
+    <ul class="liste">${m.map(x => `<li class="zeile"><span style="color:${x.fertig ? 'var(--akzent)' : 'var(--leise)'}">${x.fertig ? SYM.haken : SYM.kreis}</span>
+      <span class="wachsen">${esc(x.name)}</span>${x.fertig ? '<span class="leise klein">fertig</span>' : ''}</li>`).join('')}</ul></div>`;
+}
+
+function gruppeHtml() {
+  const kopf = `<button class="zurueck" data-action="start">${SYM.zurueck} Zurück</button>`;
+  if (U.fehler) return kopf + `<div class="leer"><h2>Das hat nicht geklappt</h2><p class="leise">${esc(U.fehler)}</p></div>`;
+  if (!U.code) return kopf + `<div class="leer"><h2>Gruppe wird erstellt …</h2></div>`;
+  return kopf + `<div class="mitte">
+      <p class="leise" style="margin-bottom:0">Euer Gruppencode</p>
+      <div class="code">${U.code}</div>
+      <button class="zweit" data-action="teilen" style="margin-top:0">${U.kopiert ? 'Kopiert, jetzt einfügen und senden' : 'Code teilen'}</button>
+    </div>
+    ${mitgliederHtml()}
+    <button class="gross" data-action="los">Los, wischen!</button>`;
+}
+
+function beitretenHtml() {
+  const ok = U.codeEingabe.toUpperCase().replace(/[^A-Z0-9]/g, '').length === 6 && !U.laedt;
+  return `<button class="zurueck" data-action="start">${SYM.zurueck} Zurück</button>
+    <h1>Gruppe beitreten</h1>
+    <label class="feld"><span>Code, den du bekommen hast</span>
+      <input data-bind="code" value="${esc(U.codeEingabe)}" placeholder="K7P2X9" maxlength="8"
+        autocapitalize="characters" autocorrect="off" spellcheck="false"
+        style="font-size:30px;font-weight:800;letter-spacing:4px;text-align:center"></label>
+    ${U.fehler ? `<p class="fehler">${esc(U.fehler)}</p>` : ''}
+    <button class="gross" data-action="beitreten" data-braucht-code ${ok ? '' : 'disabled'}>${U.laedt ? 'Verbinde …' : 'Beitreten'}</button>`;
+}
+
+function ergebnisHtml() {
+  const kopf = `<button class="zurueck" data-action="start">${SYM.zurueck} Fertig</button>`;
+  if (!U.online && U.anzahl > 1) return kopf + wochenHtml(U.treffer, null, 'Dein Wochenplan');
+  if (!U.online) {
+    return kopf + `<h1 class="mitte">Treffer!</h1><div class="karten-liste">${U.treffer.map(v =>
+      `<button data-action="rezept" data-id="${v.rezept.id}">${karteHtml(v, false)}</button>`).join('')}</div>
+      <button class="zweit" data-action="solo">Nochmal wischen</button>`;
+  }
+  const alleFertig = U.mitglieder.length > 0 && U.mitglieder.every(m => m.fertig);
+  if (!alleFertig && !U.trotzdem) {
+    return kopf + `<h1>Warten auf die anderen …</h1>${mitgliederHtml()}
+      <button class="zweit" data-action="trotzdem">Ergebnis schon jetzt zeigen</button>`;
+  }
+  const e = gruppenErgebnis();
+  if (alleFertig && !U.gruppeVerarbeitet) {
+    U.gruppeVerarbeitet = true;
+    sperren(U.stapel.filter(v => !(e.zaehler[v.rezept.id] > 0)).map(v => v.rezept.id));
+  }
+  if (U.anzahl > 1) {
+    const rangliste = U.stapel.filter(v => (e.zaehler[v.rezept.id] || 0) > 0)
+      .sort((a, b) => (e.zaehler[b.rezept.id] || 0) - (e.zaehler[a.rezept.id] || 0)).slice(0, U.anzahl);
+    return kopf + (!alleFertig ? '<p class="mitte hinweis">Noch nicht alle fertig, der Plan kann sich ändern.</p>' : '')
+      + wochenHtml(rangliste, e, 'Euer Wochenplan');
+  }
+  return kopf + `<h1 class="mitte">${e.gemeinsam ? 'Treffer!' : 'Kein gemeinsamer Treffer'}</h1>
+    ${!e.gemeinsam ? `<p class="mitte leise">${e.liste.length ? 'Das sind die Stimmen. Das oberste Gericht hat gewonnen:' : 'Niemand hat Ja gesagt. Startet eine neue Gruppe mit anderen Filtern.'}</p>` : ''}
+    ${!alleFertig ? '<p class="mitte hinweis">Noch nicht alle fertig, das Ergebnis kann sich ändern.</p>' : ''}
+    <div class="karten-liste">${e.liste.map(v => `
+      <button data-action="rezept" data-id="${v.rezept.id}">${karteHtml(v, false)}</button>
+      <div class="ja-zahl">${e.zaehler[v.rezept.id] || 0} von ${e.fertige.length} sagen Ja</div>`).join('')}</div>`;
+}
+
+function wochenHtml(liste, e, titel) {
+  U.planIds = liste.map(v => v.rezept.id);
+  if (!liste.length) return `<div class="leer"><h2>Kein Gericht ausgewählt</h2><p class="leise">Niemand hat Ja gesagt. Versucht es nochmal mit anderen Filtern.</p></div>`;
+  return `<h1>${titel}</h1>
+    <ul class="liste">${liste.map((v, i) => `<li><button class="zeile" data-action="rezept" data-id="${v.rezept.id}"
+        style="width:100%;border:none;border-bottom:1px solid var(--rand);background:none;text-align:left;padding:10px 0">
+        <span style="font-size:36px" aria-hidden="true">${v.rezept.emoji}</span>
+        <span class="wachsen"><span class="leise klein">${tagName(i)}</span><br><strong>${esc(v.rezept.name)}</strong><br>
+        <span class="leise klein">${v.rezept.minuten} Min${e ? ` · ${e.zaehler[v.rezept.id] || 0} von ${e.fertige.length} sagen Ja` : ''}</span></span>
+      </button></li>`).join('')}</ul>
+    ${liste.length < U.anzahl ? `<p class="hinweis">Nur ${liste.length} Gerichte haben ein Ja bekommen.</p>` : ''}
+    <button class="gross" data-action="plan-speichern" ${U.planGespeichert ? 'disabled' : ''}>${U.planGespeichert ? 'Gespeichert' : 'Als Wochenplan speichern'}</button>
+    <button class="zweit" data-action="plan-einkauf">Fehlendes auf die Einkaufsliste</button>`;
+}
+
+function wocheTabHtml() {
+  const ids = S.wochenplan.filter(id => rezeptVon(id));
+  if (!ids.length) return `<h1>Wochenplan</h1><div class="leer"><h2>Noch kein Plan</h2>
+    <p class="leise">Wähl auf der Startseite „Woche“ und wischt euch gemeinsam durch die Rezepte. Die 7 beliebtesten Gerichte landen hier.</p></div>`;
+  return `<h1>Wochenplan</h1><ul class="liste">${ids.map((id, i) => { const r = rezeptVon(id); return `<li>
+      <button class="zeile" data-action="rezept" data-id="${r.id}" style="width:100%;border:none;border-bottom:1px solid var(--rand);background:none;text-align:left;padding:10px 0">
+        <span style="font-size:36px" aria-hidden="true">${r.emoji}</span>
+        <span class="wachsen"><span class="leise klein">Tag ${i + 1}</span><br><strong>${esc(r.name)}</strong><br><span class="leise klein">${r.minuten} Min</span></span>
+      </button></li>`; }).join('')}</ul>
+    <button class="gross" data-action="wochenplan-einkauf">Fehlendes auf die Einkaufsliste</button>
+    <button class="zweit" data-action="plan-loeschen">Plan löschen</button>`;
+}
+
+function rezeptHtml() {
+  const r = rezeptVon(U.rezept);
+  const fehlend = r.zutaten.map(([n]) => n).filter(n => !istVorhanden(n));
+  const fav = S.favoriten.includes(r.id);
+  if (U.abschluss) {
+    const passend = S.vorrat.filter(z => r.zutaten.some(([n]) => !istGrund(n) && passt(z.name, n)));
+    const fav2 = S.favoriten.includes(r.id);
+    return `<h1>Guten Appetit!</h1>
+      <div class="titel-klein">Wie war’s?</div>
+      <div class="optionen">
+        <button data-action="bewerten" data-wert="lecker" aria-pressed="${U.bewertung === 'lecker' || fav2}">Lecker, gerne wieder</button>
+        <button data-action="bewerten" data-wert="ok" aria-pressed="${U.bewertung === 'ok'}">War okay</button>
+        <button data-action="bewerten" data-wert="nie" aria-pressed="${U.bewertung === 'nie'}">Nie wieder</button>
+      </div>
+      <p class="hinweis">„Lecker“ macht es zum Favoriten, es kommt nach 3 Wochen Pause bevorzugt wieder. „Nie wieder“ sortiert es aus.</p>
+      <h2>Was ist aufgebraucht?</h2><p class="leise"> Markierte Zutaten werden aus deinem Vorrat entfernt.</p>
+      <div class="box">${passend.length ? passend.map(z => `<label class="zeile">
+        <input type="checkbox" data-auswahl="${z.id}" ${U.auswahl.includes(z.id) ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--akzent)">
+        <span class="wachsen">${esc(z.name)}</span></label>`).join('') : '<p class="leise">Keine Zutaten aus deinem Vorrat.</p>'}</div>
+      <button class="gross" data-action="entfernen">Entfernen</button>
+      <button class="zweit" data-action="nichts-entfernen">Nichts entfernen</button>`;
+  }
+  return `<div class="kopf"><button class="zurueck" data-action="rezept-zu">${SYM.zurueck} Zurück</button>
+      <button class="rund" data-action="favorit" aria-label="${fav ? 'Aus Favoriten entfernen' : 'Zu Favoriten'}" style="color:var(--akzent)">${fav ? SYM.herzVoll : SYM.herzLeer}</button></div>
+    <div class="karte"><div class="bild" aria-hidden="true">${r.emoji}</div></div>
+    <h1 style="margin-top:20px;margin-bottom:6px">${esc(r.name)}</h1>
+    <p class="leise" style="margin-top:0">${r.minuten} Minuten, für 2 Personen</p>
+    <h2>Zutaten</h2>
+    <ul class="liste">${r.zutaten.map(([n, m]) => { const da = istVorhanden(n); return `<li class="zeile">
+      <span style="color:${da ? 'var(--akzent)' : 'var(--bald)'}" aria-label="${da ? 'vorhanden' : 'fehlt'}">${da ? SYM.haken : SYM.kreis}</span>
+      <span class="wachsen">${esc(n)}</span><span class="leise">${esc(m)}</span></li>`; }).join('')}</ul>
+    ${fehlend.length ? `<button class="zweit" data-action="auf-liste" ${U.hinzugefuegt ? 'disabled' : ''}>${U.hinzugefuegt ? 'Steht auf der Einkaufsliste'
+      : fehlend.length === 1 ? 'Fehlende Zutat auf die Einkaufsliste' : `${fehlend.length} fehlende Zutaten auf die Einkaufsliste`}</button>` : ''}
+    <h2>So geht’s</h2>
+    <ol class="schritte">${r.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <button class="gross" data-action="gekocht">Fertig gekocht</button>`;
+}
+
+function vorratHtml() {
+  const zeile = z => `<li class="zeile"><span class="wachsen">${esc(z.name)}</span>
+    <button class="symbol-knopf ${z.baldWeg ? 'an' : ''}" data-action="bald" data-id="${z.id}" aria-label="${z.baldWeg ? 'Nicht mehr bald weg' : 'Muss bald weg'}" aria-pressed="${z.baldWeg}">${SYM.uhrGross}</button>
+    <button class="symbol-knopf" data-action="loeschen" data-id="${z.id}" aria-label="${esc(z.name)} löschen">${SYM.muell}</button></li>`;
+  const bald = S.vorrat.filter(z => z.baldWeg), rest = S.vorrat.filter(z => !z.baldWeg);
+  return `<h1>Reste &amp; Vorrat</h1><p class="leise">Optional: Trag ein, was weg muss. Gerichte damit kommen beim Wischen zuerst.</p>
+    <label class="feld"><span>Zutaten hinzufügen</span>
+      <input data-bind="vorrat-neu" id="vorrat-neu" placeholder="z. B. Tomaten, Reis, Eier" enterkeyhint="done"></label>
+    <button class="zweit" data-action="vorrat-add" style="margin-top:0">Hinzufügen</button>
+    <p class="hinweis">Mehrere Zutaten mit Komma trennen. Tipp auf die Uhr, wenn etwas bald wegmuss.</p>
+    ${!S.vorrat.length ? '<button class="zweit" data-action="beispiel">Beispiel-Vorrat laden</button>' : ''}
+    ${bald.length ? `<h2>Muss bald weg</h2><ul class="liste">${bald.map(zeile).join('')}</ul>` : ''}
+    ${rest.length ? `<h2>Im Vorrat</h2><ul class="liste">${rest.map(zeile).join('')}</ul>` : ''}
+    <p class="hinweis">„Bald weg“ heißt nur, dass du es zuerst verbrauchen willst. Ob ein Lebensmittel noch gut ist, beurteilt die App nicht.</p>`;
+}
+
+function einkaufHtml() {
+  return `<h1>Einkauf</h1>
+    <label class="feld"><span>Was brauchst du noch?</span>
+      <input id="einkauf-neu" placeholder="z. B. Milch, Brot" enterkeyhint="done"></label>
+    <button class="zweit" data-action="einkauf-add" style="margin-top:0">Hinzufügen</button>
+    ${S.einkauf.length ? `<ul class="liste" style="margin-top:16px">${S.einkauf.map(e => `<li class="zeile">
+      <button class="symbol-knopf" data-action="erledigt" data-id="${e.id}" aria-label="${e.erledigt ? 'Nicht erledigt' : 'Erledigt'}" style="color:var(--akzent)">${e.erledigt ? SYM.haken : SYM.kreis}</button>
+      <span class="wachsen" style="${e.erledigt ? 'text-decoration:line-through;color:var(--leise)' : ''}">${esc(e.name)}</span>
+      <button class="symbol-knopf" data-action="einkauf-loeschen" data-id="${e.id}" aria-label="${esc(e.name)} löschen">${SYM.muell}</button></li>`).join('')}</ul>
+      <button class="zweit" data-action="gekauft">Gekauftes in den Vorrat</button>
+      <button class="zweit" data-action="abgehakt">Abgehakte löschen</button>`
+    : '<p class="leise">Alles da.</p>'}`;
+}
+
+function favoritenHtml() {
+  const favs = REZEPTE.filter(r => S.favoriten.includes(r.id));
+  const weg = REZEPTE.filter(r => S.gesperrt.includes(r.id));
+  const zeile = r => `<li>
+      <button class="zeile" data-action="rezept" data-id="${r.id}" style="width:100%;border:none;border-bottom:1px solid var(--rand);background:none;text-align:left;padding:8px 0">
+        <span style="font-size:36px" aria-hidden="true">${r.emoji}</span>
+        <span class="wachsen"><strong>${esc(r.name)}</strong><br><span class="leise klein">${r.minuten} Min${kuerzlich(r.id) ? ' · macht gerade Pause' : ''}</span></span></button></li>`;
+  return `<h1>Favoriten</h1>${favs.length ? `<ul class="liste">${favs.map(zeile).join('')}</ul>`
+    : '<p class="leise">Noch keine Favoriten. Tipp bei einem Rezept auf das Herz oder nach dem Kochen auf „Lecker“.</p>'}
+    <h2>Aussortiert (${weg.length})</h2>
+    <p class="hinweis">Gerichte, zu denen niemand Ja gesagt hat. Sie kommen beim Wischen nicht mehr vor.</p>
+    ${weg.length ? `<ul class="liste">${weg.map(r => `<li class="zeile">
+        <span style="font-size:28px" aria-hidden="true">${r.emoji}</span>
+        <span class="wachsen">${esc(r.name)}</span>
+        <button class="zweit" data-action="zurueckholen" data-id="${r.id}" style="width:auto;margin:0;padding:0 14px;min-height:44px">Zurückholen</button></li>`).join('')}</ul>`
+      : '<p class="leise">Noch nichts aussortiert.</p>'}`;
+}
+
+function filterHtml() {
+  const f = S.filter;
+  const opt = (feld, wert, text) => `<button data-action="setze-filter" data-feld="${feld}" data-wert="${wert}" aria-pressed="${String(f[feld]) === String(wert)}">${text}</button>`;
+  return `<div class="overlay" data-action="filter-zu-hintergrund"><div class="blatt" role="dialog" aria-modal="true" aria-label="Filter">
+    <div class="kopf"><h2 style="margin:0">Filter</h2><button class="zweit" data-action="filter-zu" style="width:auto;margin:0;padding:0 20px">Fertig</button></div>
+    <div class="titel-klein">Kochzeit</div><div class="optionen">${opt('maxMinuten', 0, 'Egal')}${opt('maxMinuten', 15, '15 Min')}${opt('maxMinuten', 30, '30 Min')}${opt('maxMinuten', 45, '45 Min')}</div>
+    <div class="titel-klein">Ernährung</div><div class="optionen">${opt('ernaehrung', 'alles', 'Alles')}${opt('ernaehrung', 'vegetarisch', 'Vegetarisch')}${opt('ernaehrung', 'vegan', 'Vegan')}</div>
+    <div class="titel-klein">Wie viel darf höchstens fehlen?</div><div class="optionen">${opt('maxFehlend', 0, 'Nichts')}${opt('maxFehlend', 1, '1')}${opt('maxFehlend', 2, '2')}${opt('maxFehlend', 3, '3')}${opt('maxFehlend', -1, 'Egal')}</div>
+    <p class="hinweis">„Egal“ zeigt alle Rezepte. Gewürze, Öl, Zucker, Essig und Ketchup zählen als immer da.</p>
+    <div class="titel-klein">Ohne diese Allergene</div><div class="optionen">${ALLERGENE.map(a =>
+      `<button data-action="allergen" data-wert="${a}" aria-pressed="${f.allergene.includes(a)}">${a}</button>`).join('')}</div>
+    <p class="hinweis">Die Allergen-Angaben sind eine Hilfe, keine Sicherheitsgarantie. Prüf bei Allergien immer selbst Zutaten und Verpackungen.</p>
+    <label class="feld"><span>Diese Zutaten ausschließen</span>
+      <input data-bind="ausgeschlossen" value="${esc(f.ausgeschlossen)}" placeholder="z. B. Pilze, Koriander"></label>
+  </div></div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+  if (U.rezept) html = rezeptHtml();
+  else if (U.tab === 'kochen') {
+    html = { start: startHtml, wischen: wischenHtml, gruppe: gruppeHtml, beitreten: beitretenHtml, ergebnis: ergebnisHtml }[U.ansicht]();
+  }
+  else if (U.tab === 'woche') html = wocheTabHtml();
+  else if (U.tab === 'vorrat') html = vorratHtml();
+  else if (U.tab === 'einkauf') html = einkaufHtml();
+  else html = favoritenHtml();
+  if (U.filterOffen) html += filterHtml();
+  app.innerHTML = html;
+
+  const tabs = [['kochen', 'Kochen', SYM.kochen], ['woche', 'Woche', SYM.woche], ['vorrat', 'Vorrat', SYM.vorrat], ['einkauf', 'Einkauf', SYM.einkauf], ['favoriten', 'Favoriten', SYM.favoriten]];
+  document.getElementById('tabs').innerHTML = tabs.map(([id, t, s]) =>
+    `<button data-action="tab" data-wert="${id}" ${U.tab === id && !U.rezept ? 'aria-current="page"' : ''}>${s}${t}</button>`).join('');
+
+  if (document.getElementById('karte')) wischenAktivieren();
+}
+
+function wischenAktivieren() {
+  const k = document.getElementById('karte');
+  const ja = document.getElementById('st-ja'), nein = document.getElementById('st-nein');
+  let start = null, dx = 0;
+  const stempel = d => { ja.style.opacity = Math.max(0, d) / 110; nein.style.opacity = Math.max(0, -d) / 110; };
+  k.addEventListener('pointerdown', e => { start = e.clientX; dx = 0; k.style.transition = 'none'; k.setPointerCapture(e.pointerId); });
+  k.addEventListener('pointermove', e => {
+    if (start === null) return;
+    dx = e.clientX - start;
+    k.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`;
+    stempel(dx);
+  });
+  const ende = () => {
+    if (start === null) return;
+    start = null;
+    if (dx > 110) entscheiden(true);
+    else if (dx < -110) entscheiden(false);
+    else { k.style.transition = 'transform .2s'; k.style.transform = ''; stempel(0); }
+  };
+  k.addEventListener('pointerup', ende);
+  k.addEventListener('pointercancel', ende);
+}
+
+// ===== Klicks und Eingaben =====
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const a = b.dataset.action, w = b.dataset.wert, id = b.dataset.id;
+  if (a === 'filter-zu-hintergrund' && e.target !== b) return;
+  switch (a) {
+    case 'tab': U.tab = w; U.rezept = null; U.abschluss = false; render(); break;
+    case 'filter': U.filterOffen = true; render(); break;
+    case 'filter-zu': case 'filter-zu-hintergrund': U.filterOffen = false; render(); break;
+    case 'setze-filter': S.filter[b.dataset.feld] = b.dataset.feld === 'ernaehrung' ? w : Number(w); speichern(); render(); break;
+    case 'allergen': {
+      const l = S.filter.allergene;
+      S.filter.allergene = l.includes(w) ? l.filter(x => x !== w) : l.concat(w);
+      speichern(); render(); break;
+    }
+    case 'modus': U.modus = w; render(); break;
+    case 'quelle': S.quelle = w; speichern(); render(); break;
+    case 'bewerten': {
+      const r = U.rezept;
+      U.bewertung = w;
+      S.favoriten = S.favoriten.filter(x => x !== r);
+      S.gesperrt = S.gesperrt.filter(x => x !== r);
+      if (w === 'lecker') S.favoriten.push(r);
+      if (w === 'nie') S.gesperrt.push(r);
+      speichern(); render(); break;
+    }
+    case 'zurueckholen': S.gesperrt = S.gesperrt.filter(x => x !== id); speichern(); render(); break;
+    case 'plan': S.plan = w; speichern(); render(); break;
+    case 'plan-speichern': S.wochenplan = U.planIds.slice(); U.planGespeichert = true; merkeGegessen(U.planIds); render(); break;
+    case 'plan-einkauf': planEinkauf(U.planIds); U.tab = 'einkauf'; U.rezept = null; render(); break;
+    case 'wochenplan-einkauf': planEinkauf(S.wochenplan); U.tab = 'einkauf'; render(); break;
+    case 'plan-loeschen': S.wochenplan = []; speichern(); render(); break;
+    case 'solo': soloStarten(); break;
+    case 'gruppe-starten': gruppeStarten(); break;
+    case 'beitreten-ansicht': Object.assign(U, { ansicht: 'beitreten', fehler: '', codeEingabe: '' }); render(); break;
+    case 'beitreten': beitreten(); break;
+    case 'los': onlineWischen(); break;
+    case 'teilen': codeTeilen(); break;
+    case 'start': zurStart(); break;
+    case 'ja': entscheiden(true); break;
+    case 'nein': entscheiden(false); break;
+    case 'nochmal': U.index = 0; render(); break;
+    case 'senden': senden(); break;
+    case 'trotzdem': U.trotzdem = true; render(); break;
+    case 'rezept': Object.assign(U, { rezept: id, hinzugefuegt: false, abschluss: false }); render(); window.scrollTo(0, 0); break;
+    case 'rezept-zu': U.rezept = null; render(); break;
+    case 'favorit': {
+      const r = U.rezept;
+      S.favoriten = S.favoriten.includes(r) ? S.favoriten.filter(x => x !== r) : S.favoriten.concat(r);
+      S.gesperrt = S.gesperrt.filter(x => x !== r);
+      speichern(); render(); break;
+    }
+    case 'auf-liste': {
+      const r = rezeptVon(U.rezept);
+      r.zutaten.map(([n]) => n).filter(n => !istVorhanden(n)).forEach(n => {
+        if (!S.einkauf.some(x => !x.erledigt && passt(x.name, n))) S.einkauf.push({ id: neueId(), name: n, erledigt: false });
+      });
+      U.hinzugefuegt = true; speichern(); render(); break;
+    }
+    case 'gekocht': {
+      const r = rezeptVon(U.rezept);
+      U.auswahl = S.vorrat.filter(z => r.zutaten.some(([n]) => !istGrund(n) && passt(z.name, n))).map(z => z.id);
+      U.abschluss = true; U.bewertung = null; merkeGegessen([U.rezept]); render(); window.scrollTo(0, 0); break;
+    }
+    case 'entfernen': S.vorrat = S.vorrat.filter(z => !U.auswahl.includes(z.id)); speichern();
+      U.abschluss = false; U.rezept = null; render(); break;
+    case 'nichts-entfernen': U.abschluss = false; U.rezept = null; render(); break;
+    case 'vorrat-add': vorratHinzu(); break;
+    case 'beispiel': hinzu('Tomaten, Zwiebeln, Paprika, Reis, Eier, Nudeln, Käse, Kartoffeln'); render(); break;
+    case 'bald': { const z = S.vorrat.find(x => x.id === id); if (z) z.baldWeg = !z.baldWeg; speichern(); render(); break; }
+    case 'loeschen': S.vorrat = S.vorrat.filter(x => x.id !== id); speichern(); render(); break;
+    case 'einkauf-add': einkaufHinzu(); break;
+    case 'erledigt': { const x = S.einkauf.find(y => y.id === id); if (x) x.erledigt = !x.erledigt; speichern(); render(); break; }
+    case 'einkauf-loeschen': S.einkauf = S.einkauf.filter(x => x.id !== id); speichern(); render(); break;
+    case 'gekauft': hinzu(S.einkauf.filter(x => x.erledigt).map(x => x.name).join(','));
+      S.einkauf = S.einkauf.filter(x => !x.erledigt); speichern(); render(); break;
+    case 'abgehakt': S.einkauf = S.einkauf.filter(x => !x.erledigt); speichern(); render(); break;
+  }
+});
+
+function hinzu(text) {
+  for (const n of teilen(text)) {
+    if (!S.vorrat.some(z => normiert(z.name) === normiert(n))) S.vorrat.push({ id: neueId(), name: n, baldWeg: false });
+  }
+  speichern();
+}
+function vorratHinzu() {
+  const f = document.getElementById('vorrat-neu');
+  if (f && f.value.trim()) { hinzu(f.value); render(); const neu = document.getElementById('vorrat-neu'); if (neu) neu.focus(); }
+}
+function einkaufHinzu() {
+  const f = document.getElementById('einkauf-neu');
+  if (!f || !f.value.trim()) return;
+  for (const n of teilen(f.value)) {
+    if (!S.einkauf.some(x => !x.erledigt && passt(x.name, n))) S.einkauf.push({ id: neueId(), name: n, erledigt: false });
+  }
+  speichern(); render();
+  const neu = document.getElementById('einkauf-neu'); if (neu) neu.focus();
+}
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.bind === 'name') {
+    S.name = t.value; speichern();
+    const hatName = t.value.trim().length > 0;
+    document.querySelectorAll('[data-braucht-name]').forEach(b => {
+      b.disabled = !hatName || (b.hasAttribute('data-braucht-vorrat') && !S.vorrat.length);
+    });
+  } else if (t.dataset.bind === 'code') {
+    U.codeEingabe = t.value;
+    const ok = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').length === 6 && !U.laedt;
+    document.querySelectorAll('[data-braucht-code]').forEach(b => { b.disabled = !ok; });
+  } else if (t.dataset.bind === 'ausgeschlossen') {
+    S.filter.ausgeschlossen = t.value; speichern();
+  }
+});
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.auswahl;
+  if (!id) return;
+  U.auswahl = e.target.checked ? U.auswahl.concat(id) : U.auswahl.filter(x => x !== id);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'vorrat-neu') { e.preventDefault(); vorratHinzu(); }
+  if (e.target.id === 'einkauf-neu') { e.preventDefault(); einkaufHinzu(); }
+  if (e.target.dataset && e.target.dataset.bind === 'code') { e.preventDefault(); beitreten(); }
+});
+
+render();
+</script>
+</body>
+</html>
