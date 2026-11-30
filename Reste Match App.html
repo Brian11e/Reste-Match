@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E7A45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ResteMatch">
+<title>ResteMatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root {
+  --grund: #FFFFFF;
+  --flaeche: #F1F5F2;
+  --foto: #DCEADF;
+  --rand: #DDE5DF;
+  --text: #17211B;
+  --leise: #4A5A50;
+  --akzent: #1E7A45;
+  --akzent-text: #FFFFFF;
+  --bald: #A8321A;
+  --bald-flaeche: #FDECE8;
+  --karte: #FFFFFF;
+  --schatten: rgba(23, 33, 27, 0.10);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grund: #0F1712;
+    --flaeche: #1A241D;
+    --foto: #223127;
+    --rand: #2C3A31;
+    --text: #E8EFEA;
+    --leise: #A9B8AE;
+    --akzent: #3FA567;
+    --akzent-text: #0F1712;
+    --bald: #F08A73;
+    --bald-flaeche: #3A1F19;
+    --karte: #16201A;
+    --schatten: rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--grund);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 100px);
+}
+h1 { margin: 0 0 20px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.5px; }
+h2 { margin: 24px 0 10px; font-size: 20px; font-weight: 800; }
+p { line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 16px; }
+.marke { font-weight: 800; color: var(--akzent); }
+.rund {
+  width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--rand);
+  background: var(--grund); display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}
+.zurueck { display: inline-flex; align-items: center; gap: 6px; border: none; background: none; color: var(--akzent); font-weight: 700; padding: 10px 0; min-height: 44px; }
+.leise { color: var(--leise); }
+.klein { font-size: 14px; }
+.titel-klein { font-size: 15px; font-weight: 700; margin: 16px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border-radius: 999px; background: var(--flaeche); font-size: 15px; }
+.chip.bald { background: var(--bald-flaeche); color: var(--bald); font-weight: 600; }
+.segment { display: flex; background: var(--flaeche); border-radius: 14px; padding: 4px; margin: 24px 0 16px; }
+.segment button { flex: 1; min-height: 44px; border: none; border-radius: 11px; background: transparent; font-weight: 600; color: var(--leise); }
+.segment button[aria-pressed="true"] { background: var(--grund); color: var(--text); font-weight: 700; box-shadow: 0 1px 3px var(--schatten); }
+.feld { display: block; margin-bottom: 16px; }
+.feld span { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.feld input {
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--rand); background: var(--flaeche); font-size: 17px;
+}
+.feld input:focus, button:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.gross {
+  width: 100%; min-height: 72px; border: none; border-radius: 20px;
+  background: var(--akzent); color: var(--akzent-text); font-size: 22px; font-weight: 800;
+}
+.gross:disabled { background: var(--rand); color: var(--leise); cursor: default; }
+.zweit {
+  width: 100%; min-height: 52px; margin-top: 12px; border-radius: 16px;
+  border: 1px solid var(--rand); background: var(--grund); font-weight: 700; color: var(--akzent);
+}
+.zweit:disabled { color: var(--leise); cursor: default; }
+.karte {
+  background: var(--karte); border-radius: 28px; overflow: hidden;
+  box-shadow: 0 8px 24px var(--schatten); touch-action: pan-y; user-select: none; position: relative;
+}
+.karte .bild { height: 260px; background: var(--foto); display: flex; align-items: center; justify-content: center; font-size: 110px; }
+.karte .info { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.karte .name { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; }
+.karte .meta { display: flex; gap: 16px; font-size: 15px; color: var(--leise); }
+.karte .reste { font-size: 17px; font-weight: 700; color: var(--akzent); }
+.badge { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--bald-flaeche); color: var(--bald); font-size: 13px; font-weight: 700; }
+.stempel { position: absolute; top: 20px; padding: 6px 12px; border: 3px solid; border-radius: 10px; font-size: 26px; font-weight: 800; opacity: 0; }
+.stempel.ja { left: 20px; color: var(--akzent); }
+.stempel.nein { right: 20px; color: var(--bald); }
+.knoepfe { display: flex; justify-content: center; gap: 40px; margin-top: 24px; }
+.knopf-rund { width: 72px; height: 72px; border-radius: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.knopf-rund.nein { border: 1px solid var(--rand); background: var(--grund); }
+.knopf-rund.ja { border: none; background: var(--akzent); color: var(--akzent-text); }
+.mitte { text-align: center; }
+.code { font-size: 48px; font-weight: 800; letter-spacing: 4px; color: var(--akzent); margin: 6px 0 16px; font-variant-numeric: tabular-nums; }
+.box { background: var(--flaeche); border-radius: 16px; padding: 16px; margin: 16px 0; }
+.zeile { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--rand); }
+.zeile:last-child { border-bottom: none; }
+.zeile .wachsen { flex: 1; }
+.symbol-knopf { border: none; background: none; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--leise); }
+.symbol-knopf.an { color: var(--bald); }
+.liste { list-style: none; margin: 0; padding: 0; }
+.schritte { padding-left: 22px; line-height: 1.6; }
+.schritte li { margin-bottom: 10px; }
+.hinweis { font-size: 13px; color: var(--leise); line-height: 1.5; }
+.fehler { color: var(--bald); font-weight: 600; }
+.ja-zahl { text-align: center; font-weight: 700; color: var(--akzent); margin: 8px 0 20px; }
+.karten-liste { display: flex; flex-direction: column; gap: 8px; }
+.karten-liste button { border: none; padding: 0; background: none; text-align: left; width: 100%; }
+.leer { text-align: center; padding: 40px 10px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
+.blatt {
+  background: var(--grund); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  border-radius: 24px 24px 0 0; padding: 20px 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
+}
+.optionen { display: flex; flex-wrap: wrap; gap: 8px; }
+.optionen button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rand); background: var(--grund); font-weight: 600; }
+.optionen button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--akzent-text); }
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--grund); border-top: 1px solid var(--rand);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+nav.tabs .innen { max-width: 560px; margin: 0 auto; display: flex; justify-content: space-around; }
+nav.tabs button {
+  flex: 1; min-height: 64px; border: none; background: none; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--leise);
+}
+nav.tabs button[aria-current="page"] { color: var(--akzent); font-weight: 800; }
+svg { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .karte { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" aria-label="Bereiche"><div class="innen" id="tabs"></div></nav>
+
+<script>
+// ===== Verbindung zu Supabase (dieselbe Pinnwand wie die iPad-App) =====
+const SUPABASE_URL = 'https://weuvxwfcxzssxkguwgxq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_W_8Ntax-OcYgdE0ggpOphQ_8xbsEjdh';
+
+// ===== Rezepte (gleiche IDs wie in der iPad-App) =====
+const REZEPTE = [
+  { id: 'gemuesereis', name: 'Gemüse-Reis-Pfanne', emoji: '🍚', minuten: 25, ernaehrung: 'vegan', allergene: ['Soja'],
+    zutaten: [['Reis','150 g'],['Paprika','1'],['Zucchini','1'],['Zwiebel','1'],['Sojasoße','2 EL'],['Öl','1 EL']],
+    schritte: ['Reis nach Packungsangabe kochen.','Paprika, Zucchini und Zwiebel klein schneiden.','Zwiebel in Öl glasig braten, dann das restliche Gemüse 5 bis 7 Minuten mitbraten.','Reis untermischen und mit Sojasoße abschmecken.'] },
+  { id: 'bratkartoffeln', name: 'Bratkartoffeln mit Spiegelei', emoji: '🥔', minuten: 30, ernaehrung: 'vegetarisch', allergene: ['Ei','Milch'],
+    zutaten: [['Kartoffeln','500 g'],['Zwiebel','1'],['Eier','2'],['Butter','2 EL'],['Salz','1 Prise']],
+    schritte: ['Kartoffeln in dünne Scheiben schneiden. Gekochte Kartoffeln vom Vortag sind ideal.','In Butter bei mittlerer Hitze von beiden Seiten goldbraun braten.','Zwiebel in Ringen dazugeben und 3 Minuten mitbraten, dann salzen.','Eier in einer zweiten Pfanne als Spiegeleier braten und dazu servieren.'] },
+  { id: 'tomatennudeln', name: 'Nudeln mit Tomatensoße', emoji: '🍝', minuten: 20, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Nudeln','200 g'],['Tomaten','4 oder 1 Dose'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Olivenöl','2 EL']],
+    schritte: ['Nudeln in Salzwasser nach Packungsangabe kochen.','Zwiebel und Knoblauch fein würfeln und in Olivenöl anschwitzen.','Tomaten klein schneiden, dazugeben und 10 Minuten köcheln lassen. Mit Salz und Pfeffer würzen.','Nudeln abgießen und mit der Soße mischen.'] },
+  { id: 'omelett', name: 'Reste-Omelett', emoji: '🍳', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Ei','Milch'],
+    zutaten: [['Eier','4'],['Milch','3 EL'],['Käse','50 g'],['Paprika','1'],['Zwiebel','½'],['Öl','1 EL']],
+    schritte: ['Eier mit Milch, Salz und Pfeffer verquirlen.','Paprika und Zwiebel klein schneiden und in Öl 3 Minuten anbraten.','Eiermasse darübergießen und bei kleiner Hitze stocken lassen.','Käse darüberstreuen, Omelett zusammenklappen und servieren.'] },
+  { id: 'linsencurry', name: 'Linsen-Curry', emoji: '🍛', minuten: 30, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Linsen','150 g'],['Kokosmilch','1 Dose'],['Karotten','2'],['Zwiebel','1'],['Currypulver','2 TL'],['Öl','1 EL']],
+    schritte: ['Zwiebel würfeln, Karotten in kleine Stücke schneiden.','Beides in Öl anbraten, Currypulver kurz mitrösten.','Linsen, Kokosmilch und 200 ml Wasser dazugeben.','Etwa 20 Minuten köcheln lassen, bis die Linsen weich sind. Mit Salz abschmecken.'] },
+  { id: 'haehnchenreis', name: 'Hähnchen-Reis-Pfanne', emoji: '🍗', minuten: 30, ernaehrung: 'alles', allergene: ['Soja'],
+    zutaten: [['Hähnchen','300 g'],['Reis','150 g'],['Paprika','1'],['Zwiebel','1'],['Sojasoße','3 EL'],['Öl','1 EL']],
+    schritte: ['Reis nach Packungsangabe kochen.','Hähnchen in Streifen schneiden und in Öl rundum durchbraten.','Paprika und Zwiebel klein schneiden und 5 Minuten mitbraten.','Reis und Sojasoße untermischen und kurz weiterbraten.'] },
+  { id: 'kartoffelsuppe', name: 'Kartoffelsuppe', emoji: '🥣', minuten: 35, ernaehrung: 'vegetarisch', allergene: ['Milch','Sellerie'],
+    zutaten: [['Kartoffeln','500 g'],['Karotten','2'],['Zwiebel','1'],['Gemüsebrühe','750 ml'],['Sahne','100 ml'],['Öl','1 EL']],
+    schritte: ['Kartoffeln, Karotten und Zwiebel schälen und würfeln.','Zwiebel in Öl anschwitzen, Gemüse dazugeben und mit Brühe auffüllen.','Etwa 20 Minuten köcheln lassen, bis alles weich ist.','Sahne dazugeben, pürieren und mit Salz und Pfeffer abschmecken.'] },
+  { id: 'pfannkuchen', name: 'Pfannkuchen', emoji: '🥞', minuten: 20, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Mehl','200 g'],['Eier','2'],['Milch','300 ml'],['Butter','2 EL'],['Zucker','1 EL']],
+    schritte: ['Mehl, Eier, Milch, Zucker und eine Prise Salz zu einem glatten Teig verrühren.','Teig 5 Minuten ruhen lassen.','Etwas Butter in der Pfanne schmelzen und eine Kelle Teig dünn verteilen.','Von beiden Seiten goldbraun backen. Mit dem restlichen Teig wiederholen.'] },
+  { id: 'gebratenerreis', name: 'Gebratener Reis', emoji: '🥢', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Ei','Soja'],
+    zutaten: [['Reis','300 g gekocht'],['Eier','2'],['Erbsen','100 g'],['Karotten','1'],['Frühlingszwiebeln','2'],['Sojasoße','2 EL'],['Öl','2 EL']],
+    schritte: ['Am besten Reis vom Vortag nehmen. Karotte fein würfeln, Frühlingszwiebeln in Ringe schneiden.','Karotte und Erbsen in Öl 3 Minuten braten.','Gemüse zur Seite schieben, Eier in die Pfanne schlagen und verrühren.','Reis dazugeben, alles scharf anbraten und mit Sojasoße und Frühlingszwiebeln abschmecken.'] },
+  { id: 'brokkoliauflauf', name: 'Brokkoli-Nudelauflauf', emoji: '🥦', minuten: 40, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Nudeln','250 g'],['Brokkoli','1'],['Sahne','200 ml'],['Käse','100 g']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Nudeln 3 Minuten kürzer als angegeben kochen, Brokkoli in Röschen die letzten 3 Minuten mitkochen.','Abgießen, in eine Auflaufform geben und mit Sahne, Salz und Pfeffer mischen.','Käse darüberstreuen und etwa 20 Minuten überbacken.'] },
+  { id: 'chili', name: 'Chili sin Carne', emoji: '🌶️', minuten: 35, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Kidneybohnen','1 Dose'],['Mais','1 Dose'],['Tomaten','1 Dose'],['Zwiebel','1'],['Paprika','1'],['Reis','150 g'],['Öl','1 EL']],
+    schritte: ['Reis nach Packungsangabe kochen.','Zwiebel und Paprika würfeln und in Öl anbraten.','Tomaten, abgetropfte Bohnen und Mais dazugeben.','20 Minuten köcheln lassen, kräftig würzen und mit dem Reis servieren.'] },
+  { id: 'quesadillas', name: 'Quesadillas', emoji: '🌮', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Gluten','Milch'],
+    zutaten: [['Tortillas','4'],['Käse','100 g'],['Paprika','1'],['Mais','½ Dose'],['Kidneybohnen','½ Dose']],
+    schritte: ['Paprika fein würfeln, Mais und Bohnen abtropfen lassen.','Auf eine Hälfte jeder Tortilla Käse und Füllung verteilen.','Tortilla zuklappen und in einer trockenen Pfanne von beiden Seiten knusprig braten.','In Stücke schneiden und warm essen.'] },
+  { id: 'hacknudeln', name: 'Nudeln mit Hackfleischsoße', emoji: '🍲', minuten: 25, ernaehrung: 'alles', allergene: ['Gluten'],
+    zutaten: [['Hackfleisch','250 g'],['Nudeln','200 g'],['Tomaten','1 Dose'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Öl','1 EL']],
+    schritte: ['Nudeln nach Packungsangabe kochen.','Zwiebel und Knoblauch würfeln, Hackfleisch in Öl krümelig und vollständig durchbraten.','Zwiebel und Knoblauch kurz mitbraten, dann die Tomaten dazugeben.','10 Minuten köcheln lassen, würzen und mit den Nudeln servieren.'] },
+  { id: 'ofengemuese', name: 'Ofengemüse', emoji: '🥕', minuten: 40, ernaehrung: 'vegan', allergene: [],
+    zutaten: [['Kartoffeln','400 g'],['Karotten','2'],['Zucchini','1'],['Paprika','1'],['Zwiebel','1'],['Olivenöl','3 EL']],
+    schritte: ['Ofen auf 200 °C vorheizen.','Gemüse in mundgerechte Stücke schneiden.','Auf einem Blech mit Olivenöl, Salz und Pfeffer mischen.','Etwa 30 Minuten backen, zwischendurch einmal wenden.'] },
+  { id: 'thunfischsalat', name: 'Thunfisch-Nudelsalat', emoji: '🐟', minuten: 20, ernaehrung: 'alles', allergene: ['Fisch','Gluten','Milch'],
+    zutaten: [['Nudeln','200 g'],['Thunfisch','1 Dose'],['Mais','½ Dose'],['Paprika','1'],['Joghurt','150 g']],
+    schritte: ['Nudeln kochen und kalt abschrecken.','Paprika würfeln, Thunfisch und Mais abtropfen lassen.','Alles mit Joghurt mischen und mit Salz und Pfeffer abschmecken.','Kurz durchziehen lassen.'] },
+  { id: 'armeritter', name: 'Arme Ritter', emoji: '🍞', minuten: 15, ernaehrung: 'vegetarisch', allergene: ['Gluten','Ei','Milch'],
+    zutaten: [['Toastbrot','4 Scheiben'],['Eier','2'],['Milch','150 ml'],['Butter','1 EL'],['Zimt','1 TL'],['Zucker','1 EL']],
+    schritte: ['Eier und Milch verquirlen. Altes Brot eignet sich hier gut.','Brotscheiben kurz in der Eiermilch wenden.','In Butter von beiden Seiten goldbraun braten.','Mit Zimt und Zucker bestreuen.'] },
+  { id: 'shakshuka', name: 'Shakshuka', emoji: '🫑', minuten: 25, ernaehrung: 'vegetarisch', allergene: ['Ei'],
+    zutaten: [['Eier','4'],['Tomaten','1 Dose'],['Paprika','1'],['Zwiebel','1'],['Knoblauch','1 Zehe'],['Olivenöl','2 EL']],
+    schritte: ['Zwiebel, Paprika und Knoblauch würfeln und in Olivenöl 5 Minuten anbraten.','Tomaten dazugeben, würzen und 10 Minuten köcheln lassen.','Vier Mulden formen und je ein Ei hineinschlagen.','Deckel drauf und bei kleiner Hitze garen, bis die Eier gestockt sind.'] },
+  { id: 'couscous', name: 'Couscous-Salat', emoji: '🥗', minuten: 15, ernaehrung: 'vegan', allergene: ['Gluten'],
+    zutaten: [['Couscous','150 g'],['Gurke','½'],['Tomaten','2'],['Zitrone','½'],['Petersilie','1 Bund'],['Olivenöl','2 EL']],
+    schritte: ['Couscous mit der gleichen Menge kochendem Wasser übergießen und 5 Minuten quellen lassen.','Gurke und Tomaten würfeln, Petersilie hacken.','Alles mit Zitronensaft und Olivenöl mischen.','Mit Salz und Pfeffer abschmecken.'] }
+];
+const ALLERGENE = ['Gluten','Milch','Ei','Nüsse','Erdnüsse','Soja','Fisch','Sellerie','Senf','Sesam'];
+const GRUNDVORRAT = ['salz','pfeffer','öl','olivenöl','wasser','zucker'];
+const ERNAEHRUNG = { alles: 'Alles', vegetarisch: 'Vegetarisch', vegan: 'Vegan' };
+
+// ===== Symbole =====
+const SYM = {
+  filter: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  zurueck: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  x: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  herz: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+  herzVoll: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+  herzLeer: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+  uhr: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  uhrGross: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  muell: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  haken: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+  kreis: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>',
+  kochen: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20"/><path d="M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/></svg>',
+  vorrat: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 9H5z"/><path d="M8 10l4-6 4 6"/></svg>',
+  einkauf: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H6.5"/></svg>',
+  favoriten: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>'
+};
+
+// ===== Gespeicherte Daten (bleiben im Browser) =====
+function standard() {
+  return { vorrat: [], einkauf: [], favoriten: [], name: '', geraet: '',
+           filter: { maxMinuten: 0, ernaehrung: 'alles', allergene: [], ausgeschlossen: '', maxFehlend: 2 } };
+}
+function laden() {
+  try {
+    const roh = JSON.parse(localStorage.getItem('restematch') || '{}');
+    const s = Object.assign(standard(), roh);
+    s.filter = Object.assign(standard().filter, roh.filter || {});
+    return s;
+  } catch (e) { return standard(); }
+}
+const S = laden();
+function speichern() { try { localStorage.setItem('restematch', JSON.stringify(S)); } catch (e) {} }
+if (!S.geraet) {
+  S.geraet = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)).toUpperCase();
+  speichern();
+}
+const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ===== Zustand der Oberfläche =====
+const U = {
+  tab: 'kochen', ansicht: 'start', modus: 'allein', filterOffen: false,
+  online: false, stapel: [], index: 0, stimmen: {}, treffer: [],
+  code: null, karten: [], mitglieder: [], jaStimmen: [], phase: null,
+  fehler: '', laedt: false, codeEingabe: '', trotzdem: false,
+  rezept: null, hinzugefuegt: false, abschluss: false, auswahl: [], kopiert: false
+};
+let poll = null;
+let animiert = false;
+
+// ===== Hilfsfunktionen =====
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const normiert = t => String(t).toLowerCase().trim();
+function passt(a, b) {
+  const x = normiert(a), y = normiert(b);
+  if (x.length < 2 || y.length < 2) return false;
+  return x.startsWith(y) || y.startsWith(x);
+}
+const istGrund = n => GRUNDVORRAT.includes(normiert(n));
+const istVorhanden = n => istGrund(n) || S.vorrat.some(z => passt(z.name, n));
+const rezeptVon = id => REZEPTE.find(r => r.id === id);
+const teilen = t => t.split(',').map(s => s.trim()).filter(Boolean);
+
+function mitgliedKennung(name) {
+  let zahl = 0;
+  for (const z of normiert(name)) zahl = (zahl * 31 + z.codePointAt(0)) & 0xFFFFFF;
+  return S.geraet + '-' + zahl;
+}
+function zufallsCode() {
+  const z = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = '';
+  for (let i = 0; i < 6; i++) c += z[Math.floor(Math.random() * z.length)];
+  return c;
+}
+function resteText(v) {
+  const r = v.vorhanden.length === 1 ? 'Nutzt 1 Rest' : `Nutzt ${v.vorhanden.length} Reste`;
+  if (v.fehlend.length === 0) return r + ', nichts fehlt';
+  if (v.fehlend.length === 1) return r + ', 1 Zutat fehlt';
+  return r + `, ${v.fehlend.length} Zutaten fehlen`;
+}
+
+function vorschlaege() {
+  const f = S.filter;
+  const aus = teilen(f.ausgeschlossen);
+  const liste = [];
+  for (const r of REZEPTE) {
+    if (f.maxMinuten > 0 && r.minuten > f.maxMinuten) continue;
+    if (f.ernaehrung === 'vegan' && r.ernaehrung !== 'vegan') continue;
+    if (f.ernaehrung === 'vegetarisch' && r.ernaehrung === 'alles') continue;
+    if (r.allergene.some(a => f.allergene.includes(a))) continue;
+    if (r.zutaten.some(([n]) => aus.some(a => passt(a, n)))) continue;
+    const wichtige = r.zutaten.map(([n]) => n).filter(n => !istGrund(n));
+    const vorhanden = wichtige.filter(n => S.vorrat.some(z => passt(z.name, n)));
+    const fehlend = wichtige.filter(n => !S.vorrat.some(z => passt(z.name, n)));
+    if (vorhanden.length === 0) continue;
+    if (f.maxFehlend >= 0 && fehlend.length > f.maxFehlend) continue;
+    const baldWeg = S.vorrat.filter(z => z.baldWeg && wichtige.some(n => passt(z.name, n))).length;
+    liste.push({ rezept: r, vorhanden, fehlend, baldWeg });
+  }
+  return liste.sort((a, b) =>
+    (b.baldWeg - a.baldWeg) || (a.fehlend.length - b.fehlend.length) || (b.vorhanden.length - a.vorhanden.length));
+}
+function karteZuVorschlag(k) {
+  const r = rezeptVon(k.rezeptId);
+  return r ? { rezept: r, vorhanden: k.vorhanden || [], fehlend: k.fehlend || [], baldWeg: k.baldWeg || 0 } : null;
+}
+
+// ===== Server =====
+async function api(pfad, opt = {}) {
+  const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
+  if (opt.prefer) headers.Prefer = opt.prefer;
+  const antwort = await fetch(`${SUPABASE_URL}/rest/v1/${pfad}`, {
+    method: opt.method || 'GET', headers, body: opt.body ? JSON.stringify(opt.body) : undefined
+  });
+  if (!antwort.ok) throw new Error('Status ' + antwort.status);
+  const text = await antwort.text();
+  return text ? JSON.parse(text) : null;
+}
+const VERBINDUNG = 'Keine Verbindung zum Server. Prüf dein Internet und versuch es nochmal.';
+
+function pollStart(fn) { pollStop(); fn(); poll = setInterval(fn, 3000); }
+function pollStop() { if (poll) { clearInterval(poll); poll = null; } }
+
+// ===== Aktionen =====
+function zurStart() {
+  pollStop();
+  Object.assign(U, { ansicht: 'start', fehler: '', laedt: false, phase: null, code: null, trotzdem: false, kopiert: false });
+  render();
+}
+
+function soloStarten() {
+  Object.assign(U, { online: false, stapel: vorschlaege().slice(0, 15), index: 0, stimmen: {}, treffer: [], ansicht: 'wischen' });
+  render();
+}
+
+async function gruppeStarten() {
+  Object.assign(U, { ansicht: 'gruppe', code: null, fehler: '', mitglieder: [], kopiert: false });
+  render();
+  const vs = vorschlaege().slice(0, 15);
+  if (!vs.length) { U.fehler = 'Keine passenden Gerichte gefunden. Lockere die Filter oder ergänze deinen Vorrat.'; render(); return; }
+  const karten = vs.map(v => ({ rezeptId: v.rezept.id, vorhanden: v.vorhanden, fehlend: v.fehlend, baldWeg: v.baldWeg }));
+  const code = zufallsCode();
+  try {
+    await api('gruppen', { method: 'POST', body: { code, karten }, prefer: 'return=minimal' });
+    await api('mitglieder', { method: 'POST', body: { code, geraet_id: mitgliedKennung(S.name), name: S.name.trim() },
+                              prefer: 'resolution=ignore-duplicates,return=minimal' });
+    U.code = code;
+    U.karten = karten;
+    pollStart(async () => {
+      try { U.mitglieder = await api(`mitglieder?code=eq.${code}&select=geraet_id,name,fertig`) || []; } catch (e) {}
+      if (U.ansicht === 'gruppe') render();
+    });
+  } catch (e) { U.fehler = VERBINDUNG; }
+  render();
+}
+
+async function beitreten() {
+  const code = U.codeEingabe.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 6) return;
+  U.laedt = true; U.fehler = ''; render();
+  try {
+    const zeilen = await api(`gruppen?code=eq.${code}&select=karten`);
+    if (!zeilen || !zeilen.length) {
+      U.fehler = 'Diese Gruppe gibt es nicht. Prüf den Code.';
+    } else {
+      await api('mitglieder', { method: 'POST', body: { code, geraet_id: mitgliedKennung(S.name), name: S.name.trim() },
+                                prefer: 'resolution=ignore-duplicates,return=minimal' });
+      U.code = code;
+      U.karten = zeilen[0].karten;
+      onlineWischen();
+      U.laedt = false;
+      return;
+    }
+  } catch (e) { U.fehler = VERBINDUNG; }
+  U.laedt = false;
+  render();
+}
+
+function onlineWischen() {
+  pollStop();
+  Object.assign(U, { online: true, stapel: U.karten.map(karteZuVorschlag).filter(Boolean), index: 0, stimmen: {}, phase: null, ansicht: 'wischen' });
+  render();
+}
+
+function entscheiden(ja) {
+  if (animiert || U.index >= U.stapel.length) return;
+  animiert = true;
+  const k = document.getElementById('karte');
+  if (k) {
+    k.style.transition = 'transform .25s ease-out';
+    k.style.transform = `translateX(${ja ? 700 : -700}px) rotate(${ja ? 20 : -20}deg)`;
+  }
+  setTimeout(() => {
+    animiert = false;
+    const v = U.stapel[U.index];
+    U.stimmen[v.rezept.id] = ja;
+    U.index++;
+    if (!U.online && ja) { U.treffer = [v]; U.ansicht = 'ergebnis'; render(); return; }
+    if (U.online && U.index >= U.stapel.length) { senden(); return; }
+    render();
+  }, 250);
+}
+
+async function senden() {
+  U.phase = 'senden'; render();
+  const id = mitgliedKennung(S.name);
+  try {
+    const liste = Object.entries(U.stimmen).map(([rezept_id, ja]) => ({ code: U.code, geraet_id: id, rezept_id, ja }));
+    if (liste.length) await api('stimmen', { method: 'POST', body: liste, prefer: 'resolution=ignore-duplicates,return=minimal' });
+    await api(`mitglieder?code=eq.${U.code}&geraet_id=eq.${encodeURIComponent(id)}`,
+              { method: 'PATCH', body: { fertig: true }, prefer: 'return=minimal' });
+    Object.assign(U, { phase: null, ansicht: 'ergebnis', trotzdem: false, mitglieder: [], jaStimmen: [] });
+    const code = U.code;
+    pollStart(async () => {
+      try {
+        U.mitglieder = await api(`mitglieder?code=eq.${code}&select=geraet_id,name,fertig`) || [];
+        U.jaStimmen = await api(`stimmen?code=eq.${code}&ja=is.true&select=geraet_id,rezept_id`) || [];
+      } catch (e) {}
+      if (U.mitglieder.length && U.mitglieder.every(m => m.fertig)) pollStop();
+      if (U.ansicht === 'ergebnis') render();
+    });
+  } catch (e) {
+    U.phase = 'fehler';
+  }
+  render();
+}
+
+function gruppenErgebnis() {
+  const fertige = U.mitglieder.filter(m => m.fertig).map(m => m.geraet_id);
+  const zaehler = {};
+  for (const s of U.jaStimmen) if (fertige.includes(s.geraet_id)) zaehler[s.rezept_id] = (zaehler[s.rezept_id] || 0) + 1;
+  if (!fertige.length) return { gemeinsam: false, liste: [], zaehler, fertige };
+  const gemeinsam = U.stapel.filter(v => zaehler[v.rezept.id] === fertige.length);
+  if (gemeinsam.length) return { gemeinsam: true, liste: gemeinsam, zaehler, fertige };
+  const beliebt = U.stapel.filter(v => (zaehler[v.rezept.id] || 0) > 0)
+    .sort((a, b) => (zaehler[b.rezept.id] || 0) - (zaehler[a.rezept.id] || 0));
+  return { gemeinsam: false, liste: beliebt, zaehler, fertige };
+}
+
+async function codeTeilen() {
+  const text = `Mach mit bei ResteMatch! Unser Gruppencode: ${U.code}\n${location.href.split('#')[0]}`;
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+    await navigator.clipboard.writeText(text);
+    U.kopiert = true; render();
+  } catch (e) {}
+}
+
+// ===== Ansichten =====
+function karteHtml(v, mitId) {
+  const bald = v.baldWeg > 0
+    ? `<span class="badge">${v.baldWeg === 1 ? 'Nutzt 1 Bald-weg-Rest' : `Nutzt ${v.baldWeg} Bald-weg-Reste`}</span>` : '';
+  const ern = v.rezept.ernaehrung === 'alles' ? 'Mit Fleisch oder Fisch' : ERNAEHRUNG[v.rezept.ernaehrung];
+  return `<div class="karte" ${mitId ? 'id="karte"' : ''}>
+    ${mitId ? '<span class="stempel ja" id="st-ja">JA</span><span class="stempel nein" id="st-nein">NEIN</span>' : ''}
+    <div class="bild" aria-hidden="true">${v.rezept.emoji}</div>
+    <div class="info">${bald}
+      <div class="name">${esc(v.rezept.name)}</div>
+      <div class="meta"><span style="display:inline-flex;align-items:center;gap:6px">${SYM.uhr}${v.rezept.minuten} Min</span><span>${ern}</span></div>
+      <div class="reste">${resteText(v)}</div>
+    </div></div>`;
+}
+
+function startHtml() {
+  const bald = S.vorrat.filter(z => z.baldWeg), rest = S.vorrat.filter(z => !z.baldWeg);
+  const chips = (l, b) => `<div class="chips">${l.map(z => `<span class="chip ${b ? 'bald' : ''}">${esc(z.name)}</span>`).join('')}</div>`;
+  const online = U.modus === 'online';
+  const hatName = S.name.trim().length > 0;
+  return `
+    <div class="kopf"><span class="marke">ResteMatch</span>
+      <button class="rund" data-action="filter" aria-label="Filter">${SYM.filter}</button></div>
+    <h1>Was essen wir heute?</h1>
+    ${bald.length ? `<div class="titel-klein">Muss bald weg</div>${chips(bald, true)}` : ''}
+    ${rest.length ? `<div class="titel-klein">${bald.length ? 'Außerdem im Vorrat' : 'Im Vorrat'}</div>${chips(rest, false)}` : ''}
+    ${!S.vorrat.length ? `<p class="leise">Trag im Bereich „Vorrat“ ein, was du da hast. Zum Mitmachen in einer Gruppe brauchst du keinen Vorrat.</p>` : ''}
+    <div class="segment" role="group" aria-label="Modus">
+      <button data-action="modus" data-wert="allein" aria-pressed="${!online}">Allein</button>
+      <button data-action="modus" data-wert="online" aria-pressed="${online}">Online-Gruppe</button>
+    </div>
+    ${online ? `
+      <label class="feld"><span>Dein Name</span>
+        <input data-bind="name" value="${esc(S.name)}" placeholder="z. B. Mama" autocomplete="given-name"></label>
+      <button class="gross" data-action="gruppe-starten" data-braucht-name data-braucht-vorrat ${(!hatName || !S.vorrat.length) ? 'disabled' : ''}>Gruppe starten</button>
+      <button class="zweit" data-action="beitreten-ansicht" data-braucht-name ${!hatName ? 'disabled' : ''}>Mit Code beitreten</button>`
+    : `<button class="gross" data-action="solo" ${!S.vorrat.length ? 'disabled' : ''}>Was kochen wir?</button>`}
+  `;
+}
+
+function wischenHtml() {
+  const kopf = `<button class="zurueck" data-action="start">${SYM.zurueck} Zurück</button>`;
+  if (U.phase === 'senden') return kopf + `<div class="leer"><h2>Stimmen werden gesendet …</h2></div>`;
+  if (U.phase === 'fehler') return kopf + `<div class="leer"><h2>Senden hat nicht geklappt</h2>
+    <p class="leise">${VERBINDUNG}</p><button class="gross" data-action="senden">Nochmal senden</button></div>`;
+  if (!U.stapel.length) return kopf + `<div class="leer"><h2>Nichts Passendes gefunden</h2>
+    <p class="leise">Lockere die Filter oder trag mehr Zutaten in den Vorrat ein.</p></div>`;
+  if (U.index >= U.stapel.length) return kopf + `<div class="leer"><h2>Alle Karten durch</h2>
+    <p class="leise">Noch kein Treffer dabei.</p><button class="gross" data-action="nochmal">Nochmal von vorn</button></div>`;
+  const v = U.stapel[U.index];
+  return kopf + `
+    <p class="mitte leise klein">${U.online ? `Gruppe ${U.code} · ` : ''}Karte ${U.index + 1} von ${U.stapel.length}</p>
+    ${karteHtml(v, true)}
+    <div class="knoepfe">
+      <button class="knopf-rund nein" data-action="nein" aria-label="Nein">${SYM.x}</button>
+      <button class="knopf-rund ja" data-action="ja" aria-label="Ja">${SYM.herz}</button>
+    </div>
+    <p class="mitte hinweis">Nach rechts wischen heißt Ja, nach links Nein.</p>`;
+}
+
+function mitgliederHtml() {
+  const m = U.mitglieder;
+  return `<div class="box"><div class="titel-klein" style="margin-top:0">${m.length === 1 ? '1 Person dabei' : `${m.length} Personen dabei`}</div>
+    <ul class="liste">${m.map(x => `<li class="zeile"><span style="color:${x.fertig ? 'var(--akzent)' : 'var(--leise)'}">${x.fertig ? SYM.haken : SYM.kreis}</span>
+      <span class="wachsen">${esc(x.name)}</span>${x.fertig ? '<span class="leise klein">fertig</span>' : ''}</li>`).join('')}</ul></div>`;
+}
+
+function gruppeHtml() {
+  const kopf = `<button class="zurueck" data-action="start">${SYM.zurueck} Zurück</button>`;
+  if (U.fehler) return kopf + `<div class="leer"><h2>Das hat nicht geklappt</h2><p class="leise">${esc(U.fehler)}</p></div>`;
+  if (!U.code) return kopf + `<div class="leer"><h2>Gruppe wird erstellt …</h2></div>`;
+  return kopf + `<div class="mitte">
+      <p class="leise" style="margin-bottom:0">Euer Gruppencode</p>
+      <div class="code">${U.code}</div>
+      <button class="zweit" data-action="teilen" style="margin-top:0">${U.kopiert ? 'Kopiert, jetzt einfügen und senden' : 'Code teilen'}</button>
+    </div>
+    ${mitgliederHtml()}
+    <button class="gross" data-action="los">Los, wischen!</button>`;
+}
+
+function beitretenHtml() {
+  const ok = U.codeEingabe.toUpperCase().replace(/[^A-Z0-9]/g, '').length === 6 && !U.laedt;
+  return `<button class="zurueck" data-action="start">${SYM.zurueck} Zurück</button>
+    <h1>Gruppe beitreten</h1>
+    <label class="feld"><span>Code, den du bekommen hast</span>
+      <input data-bind="code" value="${esc(U.codeEingabe)}" placeholder="K7P2X9" maxlength="8"
+        autocapitalize="characters" autocorrect="off" spellcheck="false"
+        style="font-size:30px;font-weight:800;letter-spacing:4px;text-align:center"></label>
+    ${U.fehler ? `<p class="fehler">${esc(U.fehler)}</p>` : ''}
+    <button class="gross" data-action="beitreten" data-braucht-code ${ok ? '' : 'disabled'}>${U.laedt ? 'Verbinde …' : 'Beitreten'}</button>`;
+}
+
+function ergebnisHtml() {
+  const kopf = `<button class="zurueck" data-action="start">${SYM.zurueck} Fertig</button>`;
+  if (!U.online) {
+    return kopf + `<h1 class="mitte">Treffer!</h1><div class="karten-liste">${U.treffer.map(v =>
+      `<button data-action="rezept" data-id="${v.rezept.id}">${karteHtml(v, false)}</button>`).join('')}</div>
+      <button class="zweit" data-action="solo">Nochmal wischen</button>`;
+  }
+  const alleFertig = U.mitglieder.length > 0 && U.mitglieder.every(m => m.fertig);
+  if (!alleFertig && !U.trotzdem) {
+    return kopf + `<h1>Warten auf die anderen …</h1>${mitgliederHtml()}
+      <button class="zweit" data-action="trotzdem">Ergebnis schon jetzt zeigen</button>`;
+  }
+  const e = gruppenErgebnis();
+  return kopf + `<h1 class="mitte">${e.gemeinsam ? 'Treffer!' : 'Kein gemeinsamer Treffer'}</h1>
+    ${!e.gemeinsam ? `<p class="mitte leise">${e.liste.length ? 'Das sind die Stimmen. Das oberste Gericht hat gewonnen:' : 'Niemand hat Ja gesagt. Startet eine neue Gruppe mit anderen Filtern.'}</p>` : ''}
+    ${!alleFertig ? '<p class="mitte hinweis">Noch nicht alle fertig, das Ergebnis kann sich ändern.</p>' : ''}
+    <div class="karten-liste">${e.liste.map(v => `
+      <button data-action="rezept" data-id="${v.rezept.id}">${karteHtml(v, false)}</button>
+      <div class="ja-zahl">${e.zaehler[v.rezept.id] || 0} von ${e.fertige.length} sagen Ja</div>`).join('')}</div>`;
+}
+
+function rezeptHtml() {
+  const r = rezeptVon(U.rezept);
+  const fehlend = r.zutaten.map(([n]) => n).filter(n => !istVorhanden(n));
+  const fav = S.favoriten.includes(r.id);
+  if (U.abschluss) {
+    const passend = S.vorrat.filter(z => r.zutaten.some(([n]) => !istGrund(n) && passt(z.name, n)));
+    return `<h1>Fertig gekocht</h1><p class="leise">Was ist aufgebraucht? Markierte Zutaten werden aus deinem Vorrat entfernt.</p>
+      <div class="box">${passend.length ? passend.map(z => `<label class="zeile">
+        <input type="checkbox" data-auswahl="${z.id}" ${U.auswahl.includes(z.id) ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--akzent)">
+        <span class="wachsen">${esc(z.name)}</span></label>`).join('') : '<p class="leise">Keine Zutaten aus deinem Vorrat.</p>'}</div>
+      <button class="gross" data-action="entfernen">Entfernen</button>
+      <button class="zweit" data-action="nichts-entfernen">Nichts entfernen</button>`;
+  }
+  return `<div class="kopf"><button class="zurueck" data-action="rezept-zu">${SYM.zurueck} Zurück</button>
+      <button class="rund" data-action="favorit" aria-label="${fav ? 'Aus Favoriten entfernen' : 'Zu Favoriten'}" style="color:var(--akzent)">${fav ? SYM.herzVoll : SYM.herzLeer}</button></div>
+    <div class="karte"><div class="bild" aria-hidden="true">${r.emoji}</div></div>
+    <h1 style="margin-top:20px;margin-bottom:6px">${esc(r.name)}</h1>
+    <p class="leise" style="margin-top:0">${r.minuten} Minuten, für 2 Personen</p>
+    <h2>Zutaten</h2>
+    <ul class="liste">${r.zutaten.map(([n, m]) => { const da = istVorhanden(n); return `<li class="zeile">
+      <span style="color:${da ? 'var(--akzent)' : 'var(--bald)'}" aria-label="${da ? 'vorhanden' : 'fehlt'}">${da ? SYM.haken : SYM.kreis}</span>
+      <span class="wachsen">${esc(n)}</span><span class="leise">${esc(m)}</span></li>`; }).join('')}</ul>
+    ${fehlend.length ? `<button class="zweit" data-action="auf-liste" ${U.hinzugefuegt ? 'disabled' : ''}>${U.hinzugefuegt ? 'Steht auf der Einkaufsliste'
+      : fehlend.length === 1 ? 'Fehlende Zutat auf die Einkaufsliste' : `${fehlend.length} fehlende Zutaten auf die Einkaufsliste`}</button>` : ''}
+    <h2>So geht’s</h2>
+    <ol class="schritte">${r.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <button class="gross" data-action="gekocht">Fertig gekocht</button>`;
+}
+
+function vorratHtml() {
+  const zeile = z => `<li class="zeile"><span class="wachsen">${esc(z.name)}</span>
+    <button class="symbol-knopf ${z.baldWeg ? 'an' : ''}" data-action="bald" data-id="${z.id}" aria-label="${z.baldWeg ? 'Nicht mehr bald weg' : 'Muss bald weg'}" aria-pressed="${z.baldWeg}">${SYM.uhrGross}</button>
+    <button class="symbol-knopf" data-action="loeschen" data-id="${z.id}" aria-label="${esc(z.name)} löschen">${SYM.muell}</button></li>`;
+  const bald = S.vorrat.filter(z => z.baldWeg), rest = S.vorrat.filter(z => !z.baldWeg);
+  return `<h1>Vorrat</h1>
+    <label class="feld"><span>Zutaten hinzufügen</span>
+      <input data-bind="vorrat-neu" id="vorrat-neu" placeholder="z. B. Tomaten, Reis, Eier" enterkeyhint="done"></label>
+    <button class="zweit" data-action="vorrat-add" style="margin-top:0">Hinzufügen</button>
+    <p class="hinweis">Mehrere Zutaten mit Komma trennen. Tipp auf die Uhr, wenn etwas bald wegmuss.</p>
+    ${!S.vorrat.length ? '<button class="zweit" data-action="beispiel">Beispiel-Vorrat laden</button>' : ''}
+    ${bald.length ? `<h2>Muss bald weg</h2><ul class="liste">${bald.map(zeile).join('')}</ul>` : ''}
+    ${rest.length ? `<h2>Im Vorrat</h2><ul class="liste">${rest.map(zeile).join('')}</ul>` : ''}
+    <p class="hinweis">„Bald weg“ heißt nur, dass du es zuerst verbrauchen willst. Ob ein Lebensmittel noch gut ist, beurteilt die App nicht.</p>`;
+}
+
+function einkaufHtml() {
+  return `<h1>Einkauf</h1>
+    <label class="feld"><span>Was brauchst du noch?</span>
+      <input id="einkauf-neu" placeholder="z. B. Milch, Brot" enterkeyhint="done"></label>
+    <button class="zweit" data-action="einkauf-add" style="margin-top:0">Hinzufügen</button>
+    ${S.einkauf.length ? `<ul class="liste" style="margin-top:16px">${S.einkauf.map(e => `<li class="zeile">
+      <button class="symbol-knopf" data-action="erledigt" data-id="${e.id}" aria-label="${e.erledigt ? 'Nicht erledigt' : 'Erledigt'}" style="color:var(--akzent)">${e.erledigt ? SYM.haken : SYM.kreis}</button>
+      <span class="wachsen" style="${e.erledigt ? 'text-decoration:line-through;color:var(--leise)' : ''}">${esc(e.name)}</span>
+      <button class="symbol-knopf" data-action="einkauf-loeschen" data-id="${e.id}" aria-label="${esc(e.name)} löschen">${SYM.muell}</button></li>`).join('')}</ul>
+      <button class="zweit" data-action="gekauft">Gekauftes in den Vorrat</button>
+      <button class="zweit" data-action="abgehakt">Abgehakte löschen</button>`
+    : '<p class="leise">Alles da.</p>'}`;
+}
+
+function favoritenHtml() {
+  const favs = REZEPTE.filter(r => S.favoriten.includes(r.id));
+  return `<h1>Favoriten</h1>${favs.length ? `<ul class="liste">${favs.map(r => `<li>
+      <button class="zeile" data-action="rezept" data-id="${r.id}" style="width:100%;border:none;border-bottom:1px solid var(--rand);background:none;text-align:left;padding:8px 0">
+        <span style="font-size:36px" aria-hidden="true">${r.emoji}</span>
+        <span class="wachsen"><strong>${esc(r.name)}</strong><br><span class="leise klein">${r.minuten} Min</span></span></button></li>`).join('')}</ul>`
+    : '<div class="leer"><h2>Noch keine Favoriten</h2><p class="leise">Tipp bei einem Rezept auf das Herz, dann landet es hier.</p></div>'}`;
+}
+
+function filterHtml() {
+  const f = S.filter;
+  const opt = (feld, wert, text) => `<button data-action="setze-filter" data-feld="${feld}" data-wert="${wert}" aria-pressed="${String(f[feld]) === String(wert)}">${text}</button>`;
+  return `<div class="overlay" data-action="filter-zu-hintergrund"><div class="blatt" role="dialog" aria-modal="true" aria-label="Filter">
+    <div class="kopf"><h2 style="margin:0">Filter</h2><button class="zweit" data-action="filter-zu" style="width:auto;margin:0;padding:0 20px">Fertig</button></div>
+    <div class="titel-klein">Kochzeit</div><div class="optionen">${opt('maxMinuten', 0, 'Egal')}${opt('maxMinuten', 15, '15 Min')}${opt('maxMinuten', 30, '30 Min')}${opt('maxMinuten', 45, '45 Min')}</div>
+    <div class="titel-klein">Ernährung</div><div class="optionen">${opt('ernaehrung', 'alles', 'Alles')}${opt('ernaehrung', 'vegetarisch', 'Vegetarisch')}${opt('ernaehrung', 'vegan', 'Vegan')}</div>
+    <div class="titel-klein">Wie viel darf fehlen?</div><div class="optionen">${opt('maxFehlend', 0, 'Nichts')}${opt('maxFehlend', 1, '1')}${opt('maxFehlend', 2, '2')}${opt('maxFehlend', 3, '3')}${opt('maxFehlend', -1, 'Egal')}</div>
+    <p class="hinweis">Salz, Pfeffer, Öl, Zucker und Wasser zählen als immer da.</p>
+    <div class="titel-klein">Ohne diese Allergene</div><div class="optionen">${ALLERGENE.map(a =>
+      `<button data-action="allergen" data-wert="${a}" aria-pressed="${f.allergene.includes(a)}">${a}</button>`).join('')}</div>
+    <p class="hinweis">Die Allergen-Angaben sind eine Hilfe, keine Sicherheitsgarantie. Prüf bei Allergien immer selbst Zutaten und Verpackungen.</p>
+    <label class="feld"><span>Diese Zutaten ausschließen</span>
+      <input data-bind="ausgeschlossen" value="${esc(f.ausgeschlossen)}" placeholder="z. B. Pilze, Koriander"></label>
+  </div></div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+  if (U.rezept) html = rezeptHtml();
+  else if (U.tab === 'kochen') {
+    html = { start: startHtml, wischen: wischenHtml, gruppe: gruppeHtml, beitreten: beitretenHtml, ergebnis: ergebnisHtml }[U.ansicht]();
+  }
+  else if (U.tab === 'vorrat') html = vorratHtml();
+  else if (U.tab === 'einkauf') html = einkaufHtml();
+  else html = favoritenHtml();
+  if (U.filterOffen) html += filterHtml();
+  app.innerHTML = html;
+
+  const tabs = [['kochen', 'Kochen', SYM.kochen], ['vorrat', 'Vorrat', SYM.vorrat], ['einkauf', 'Einkauf', SYM.einkauf], ['favoriten', 'Favoriten', SYM.favoriten]];
+  document.getElementById('tabs').innerHTML = tabs.map(([id, t, s]) =>
+    `<button data-action="tab" data-wert="${id}" ${U.tab === id && !U.rezept ? 'aria-current="page"' : ''}>${s}${t}</button>`).join('');
+
+  if (document.getElementById('karte')) wischenAktivieren();
+}
+
+function wischenAktivieren() {
+  const k = document.getElementById('karte');
+  const ja = document.getElementById('st-ja'), nein = document.getElementById('st-nein');
+  let start = null, dx = 0;
+  const stempel = d => { ja.style.opacity = Math.max(0, d) / 110; nein.style.opacity = Math.max(0, -d) / 110; };
+  k.addEventListener('pointerdown', e => { start = e.clientX; dx = 0; k.style.transition = 'none'; k.setPointerCapture(e.pointerId); });
+  k.addEventListener('pointermove', e => {
+    if (start === null) return;
+    dx = e.clientX - start;
+    k.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`;
+    stempel(dx);
+  });
+  const ende = () => {
+    if (start === null) return;
+    start = null;
+    if (dx > 110) entscheiden(true);
+    else if (dx < -110) entscheiden(false);
+    else { k.style.transition = 'transform .2s'; k.style.transform = ''; stempel(0); }
+  };
+  k.addEventListener('pointerup', ende);
+  k.addEventListener('pointercancel', ende);
+}
+
+// ===== Klicks und Eingaben =====
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const a = b.dataset.action, w = b.dataset.wert, id = b.dataset.id;
+  if (a === 'filter-zu-hintergrund' && e.target !== b) return;
+  switch (a) {
+    case 'tab': U.tab = w; U.rezept = null; U.abschluss = false; render(); break;
+    case 'filter': U.filterOffen = true; render(); break;
+    case 'filter-zu': case 'filter-zu-hintergrund': U.filterOffen = false; render(); break;
+    case 'setze-filter': S.filter[b.dataset.feld] = b.dataset.feld === 'ernaehrung' ? w : Number(w); speichern(); render(); break;
+    case 'allergen': {
+      const l = S.filter.allergene;
+      S.filter.allergene = l.includes(w) ? l.filter(x => x !== w) : l.concat(w);
+      speichern(); render(); break;
+    }
+    case 'modus': U.modus = w; render(); break;
+    case 'solo': soloStarten(); break;
+    case 'gruppe-starten': gruppeStarten(); break;
+    case 'beitreten-ansicht': Object.assign(U, { ansicht: 'beitreten', fehler: '', codeEingabe: '' }); render(); break;
+    case 'beitreten': beitreten(); break;
+    case 'los': onlineWischen(); break;
+    case 'teilen': codeTeilen(); break;
+    case 'start': zurStart(); break;
+    case 'ja': entscheiden(true); break;
+    case 'nein': entscheiden(false); break;
+    case 'nochmal': U.index = 0; render(); break;
+    case 'senden': senden(); break;
+    case 'trotzdem': U.trotzdem = true; render(); break;
+    case 'rezept': Object.assign(U, { rezept: id, hinzugefuegt: false, abschluss: false }); render(); window.scrollTo(0, 0); break;
+    case 'rezept-zu': U.rezept = null; render(); break;
+    case 'favorit': {
+      const r = U.rezept;
+      S.favoriten = S.favoriten.includes(r) ? S.favoriten.filter(x => x !== r) : S.favoriten.concat(r);
+      speichern(); render(); break;
+    }
+    case 'auf-liste': {
+      const r = rezeptVon(U.rezept);
+      r.zutaten.map(([n]) => n).filter(n => !istVorhanden(n)).forEach(n => {
+        if (!S.einkauf.some(x => !x.erledigt && passt(x.name, n))) S.einkauf.push({ id: neueId(), name: n, erledigt: false });
+      });
+      U.hinzugefuegt = true; speichern(); render(); break;
+    }
+    case 'gekocht': {
+      const r = rezeptVon(U.rezept);
+      U.auswahl = S.vorrat.filter(z => r.zutaten.some(([n]) => !istGrund(n) && passt(z.name, n))).map(z => z.id);
+      U.abschluss = true; render(); window.scrollTo(0, 0); break;
+    }
+    case 'entfernen': S.vorrat = S.vorrat.filter(z => !U.auswahl.includes(z.id)); speichern();
+      U.abschluss = false; U.rezept = null; render(); break;
+    case 'nichts-entfernen': U.abschluss = false; U.rezept = null; render(); break;
+    case 'vorrat-add': vorratHinzu(); break;
+    case 'beispiel': hinzu('Tomaten, Zwiebeln, Paprika, Reis, Eier, Nudeln, Käse, Kartoffeln'); render(); break;
+    case 'bald': { const z = S.vorrat.find(x => x.id === id); if (z) z.baldWeg = !z.baldWeg; speichern(); render(); break; }
+    case 'loeschen': S.vorrat = S.vorrat.filter(x => x.id !== id); speichern(); render(); break;
+    case 'einkauf-add': einkaufHinzu(); break;
+    case 'erledigt': { const x = S.einkauf.find(y => y.id === id); if (x) x.erledigt = !x.erledigt; speichern(); render(); break; }
+    case 'einkauf-loeschen': S.einkauf = S.einkauf.filter(x => x.id !== id); speichern(); render(); break;
+    case 'gekauft': hinzu(S.einkauf.filter(x => x.erledigt).map(x => x.name).join(','));
+      S.einkauf = S.einkauf.filter(x => !x.erledigt); speichern(); render(); break;
+    case 'abgehakt': S.einkauf = S.einkauf.filter(x => !x.erledigt); speichern(); render(); break;
+  }
+});
+
+function hinzu(text) {
+  for (const n of teilen(text)) {
+    if (!S.vorrat.some(z => normiert(z.name) === normiert(n))) S.vorrat.push({ id: neueId(), name: n, baldWeg: false });
+  }
+  speichern();
+}
+function vorratHinzu() {
+  const f = document.getElementById('vorrat-neu');
+  if (f && f.value.trim()) { hinzu(f.value); render(); const neu = document.getElementById('vorrat-neu'); if (neu) neu.focus(); }
+}
+function einkaufHinzu() {
+  const f = document.getElementById('einkauf-neu');
+  if (!f || !f.value.trim()) return;
+  for (const n of teilen(f.value)) {
+    if (!S.einkauf.some(x => !x.erledigt && passt(x.name, n))) S.einkauf.push({ id: neueId(), name: n, erledigt: false });
+  }
+  speichern(); render();
+  const neu = document.getElementById('einkauf-neu'); if (neu) neu.focus();
+}
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.bind === 'name') {
+    S.name = t.value; speichern();
+    const hatName = t.value.trim().length > 0;
+    document.querySelectorAll('[data-braucht-name]').forEach(b => {
+      b.disabled = !hatName || (b.hasAttribute('data-braucht-vorrat') && !S.vorrat.length);
+    });
+  } else if (t.dataset.bind === 'code') {
+    U.codeEingabe = t.value;
+    const ok = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').length === 6 && !U.laedt;
+    document.querySelectorAll('[data-braucht-code]').forEach(b => { b.disabled = !ok; });
+  } else if (t.dataset.bind === 'ausgeschlossen') {
+    S.filter.ausgeschlossen = t.value; speichern();
+  }
+});
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.auswahl;
+  if (!id) return;
+  U.auswahl = e.target.checked ? U.auswahl.concat(id) : U.auswahl.filter(x => x !== id);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'vorrat-neu') { e.preventDefault(); vorratHinzu(); }
+  if (e.target.id === 'einkauf-neu') { e.preventDefault(); einkaufHinzu(); }
+  if (e.target.dataset && e.target.dataset.bind === 'code') { e.preventDefault(); beitreten(); }
+});
+
+render();
+</script>
+</body>
+</html>
